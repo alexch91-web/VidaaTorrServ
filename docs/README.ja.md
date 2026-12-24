@@ -16,10 +16,10 @@
 <p align="center">
   <b>♥ プロジェクトを支援 ♥</b><br>
   無料のオープンソースプロジェクトです。4K Dolby Vision を快適に視聴できたら、ぜひ開発をご支援ください！<br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d">
-    <img src="../assets/qr_donate.png" width="180" alt="QR Support" />
+  <a href="https://boosty.to/alexch911/donate">
+    <img src="../assets/qr_donate_intl.png" width="180" alt="QR Support" />
   </a><br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>👉 https://pay.cloudtips.ru/p/3871681d 👈</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>👉 https://boosty.to/alexch911/donate 👈</b></a>
 </p>
 
 ---
@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/des
 
 <p align="center">
   <b>♥ プロジェクトを支援 ♥</b><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>https://pay.cloudtips.ru/p/3871681d</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>https://boosty.to/alexch911/donate</b></a>
 </p>
 
 <sub>免責事項：VidaaTorrServ は TorrServer を利用した独立オープンソースプロジェクトであり、Hisense・VIDAA USA・Dolby とは無関係です。</sub>

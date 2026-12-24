@@ -16,10 +16,10 @@
 <p align="center">
   <b>♥ 支持项目开发 ♥</b><br>
   免费开源项目。如果它帮您流畅观看了 4K 杜比视界影片，欢迎扫码支持作者！<br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d">
-    <img src="../assets/qr_donate.png" width="180" alt="QR Support" />
+  <a href="https://boosty.to/alexch911/donate">
+    <img src="../assets/qr_donate_intl.png" width="180" alt="QR Support" />
   </a><br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>👉 https://pay.cloudtips.ru/p/3871681d 👈</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>👉 https://boosty.to/alexch911/donate 👈</b></a>
 </p>
 
 ---
@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/des
 
 <p align="center">
   <b>♥ 支持项目开发 ♥</b><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>https://pay.cloudtips.ru/p/3871681d</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>https://boosty.to/alexch911/donate</b></a>
 </p>
 
 <sub>免责声明：VidaaTorrServ 是基于 TorrServer 的独立开源项目，与海信、VIDAA USA 或杜比实验室无关。</sub>

@@ -55,7 +55,33 @@ if (-not $NoAutostart) {
     Write-Host "Windows Autostart: ON (toggle anytime in Settings)" -ForegroundColor Green
 }
 
-# 6. Optional firewall rule (if elevated)
+# 6. Create uninstaller and register in Windows "Apps & Features" (HKCU, no admin required)
+$uninstallScript = Join-Path $InstallDir 'uninstall.ps1'
+@'
+$ErrorActionPreference = 'SilentlyContinue'
+$InstallDir = Join-Path $env:LOCALAPPDATA 'VIDAA-DV-Server'
+Get-NetTCPConnection -LocalPort 8090,8091 | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force }
+Get-Process TorrServer-windows-amd64 | Stop-Process -Force
+Start-Sleep -Milliseconds 600
+Remove-Item (Join-Path ([Environment]::GetFolderPath('Desktop')) 'VidaaTorrServ.lnk') -Force
+Remove-Item (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\VidaaTorrServ.lnk') -Force
+Remove-Item (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Startup\VIDAA DV Server.lnk') -Force
+Remove-Item 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\VidaaTorrServ' -Recurse -Force
+Start-Process cmd.exe -ArgumentList "/c timeout /t 1 /nobreak >nul & rmdir /s /q `"$InstallDir`"" -WindowStyle Hidden
+'@ | Set-Content $uninstallScript -Encoding ASCII
+
+$regKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\VidaaTorrServ'
+New-Item -Path $regKey -Force | Out-Null
+Set-ItemProperty -Path $regKey -Name 'DisplayName' -Value 'VidaaTorrServ'
+Set-ItemProperty -Path $regKey -Name 'DisplayVersion' -Value '1.6.0'
+Set-ItemProperty -Path $regKey -Name 'Publisher' -Value 'VidaaTorrServ'
+Set-ItemProperty -Path $regKey -Name 'DisplayIcon' -Value "$InstallDir\logo.ico"
+Set-ItemProperty -Path $regKey -Name 'InstallLocation' -Value $InstallDir
+Set-ItemProperty -Path $regKey -Name 'UninstallString' -Value "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$uninstallScript`""
+Set-ItemProperty -Path $regKey -Name 'NoModify' -Value 1 -Type DWord
+Set-ItemProperty -Path $regKey -Name 'NoRepair' -Value 1 -Type DWord
+
+# 7. Optional firewall rule (if elevated)
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if ($isAdmin) {
     netsh advfirewall firewall add rule name="VIDAA DV Server" dir=in action=allow protocol=TCP localport=8090,8091 | Out-Null

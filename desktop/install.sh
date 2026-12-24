@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_RAW="https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop"
+REPO_RAW="https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop"
 MODE="auto"
 AUTOSTART="on"
 for arg in "$@"; do
@@ -32,7 +32,7 @@ echo "=== VidaaTorrServ: Linux Installer ($MODE) ==="
 
 # 1. Auto-install Node.js depending on Linux distro
 if ! command -v node >/dev/null 2>&1; then
-  echo "Node.js not found РІР‚вЂќ installing automatically..."
+  echo "Node.js not found Р Р†Р вЂљРІР‚Сњ installing automatically..."
   SUDO=""
   [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && SUDO="sudo"
   if command -v apt-get >/dev/null 2>&1; then
@@ -111,7 +111,7 @@ if [ "$AUTOSTART" = "on" ]; then
 fi
 
 echo ""
-echo "Done! РІв„ўТђ Support / Р СџР С•Р Т‘Р Т‘Р ВµРЎР‚Р В¶Р В°РЎвЂљРЎРЉ: https://pay.cloudtips.ru/p/3871681d"
+echo "Done! Р Р†РІвЂћСћРўС’ Support / Р В РЎСџР В РЎвЂўР В РўвЂР В РўвЂР В Р’ВµР РЋР вЂљР В Р’В¶Р В Р’В°Р РЋРІР‚С™Р РЋР Р‰: https://pay.cloudtips.ru/p/3871681d"
 if [ "$MODE" = "gui" ]; then
   nohup "$NODE_BIN" "$INSTALL_DIR/vidaa-dv-server.js" --gui >/dev/null 2>&1 &
 else

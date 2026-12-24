@@ -29,7 +29,7 @@
     padding: 22px 26px;
     gap: 18px;
   }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .top-right { display: flex; align-items: center; gap: 10px; }
   .brand-row { display: flex; align-items: center; gap: 12px; }
   h1 { font-size: 24px; letter-spacing: 0.03em; }
@@ -43,6 +43,12 @@
     font-size: 12px; color: #CBD5E1; padding: 7px 14px; border-radius: 18px;
     background: rgba(15, 23, 42, 0.65); border: 1px solid var(--stroke); white-space: nowrap;
   }
+  .lang-sel {
+    font: inherit; font-size: 12px; font-weight: 600; color: #fff;
+    padding: 6px 12px; border-radius: 18px; cursor: pointer;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .lang-sel option { background: #0F172A; color: #fff; }
   .grid { display: grid; grid-template-columns: 1.15fr 1fr 0.78fr; gap: 16px; flex: 1; min-height: 0; }
   .card {
     background: var(--card); border: 1px solid var(--stroke); border-radius: 20px;
@@ -56,7 +62,7 @@
   .url-box {
     margin: 10px 0 14px; padding: 14px 16px; border-radius: 14px;
     background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.45);
-    cursor: pointer; transition: background 0.15s;
+    cursor: pointer; transition: background 0.15s; direction: ltr; text-align: left;
   }
   .url-box:hover { background: rgba(56, 189, 248, 0.32); }
   .url-main { font-size: 21px; font-weight: 700; }
@@ -84,7 +90,7 @@
   .qr-wrap img { display: block; width: 156px; height: 156px; }
   .donate-title { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--amber); }
   .donate-sub { font-size: 12px; color: #E2E8F0; margin-top: 5px; line-height: 1.35; }
-  .donate-link { font-size: 12px; font-weight: 600; color: #FDE68A; text-decoration: none; margin-top: 4px; }
+  .donate-link { font-size: 12px; font-weight: 600; color: #FDE68A; text-decoration: none; margin-top: 4px; direction: ltr; }
   .bottom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   button, .btn {
     font: inherit; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none;
@@ -93,12 +99,11 @@
     transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
   button:hover, .btn:hover { background: rgba(56, 189, 248, 0.35); border-color: var(--cyan); }
-  .btn-sm { font-size: 12px; padding: 6px 13px; }
   .btn-accent {
     background: rgba(245, 158, 11, 0.32); border-color: rgba(251, 146, 60, 0.75); color: #FEF3C7;
   }
   .btn-accent:hover { background: rgba(245, 158, 11, 0.58); border-color: var(--amber); }
-  .footer-donate { margin-left: auto; font-size: 12px; color: #FDE68A; text-decoration: none; }
+  .footer-donate { margin-inline-start: auto; font-size: 12px; color: #FDE68A; text-decoration: none; }
   .modal-bg {
     position: fixed; inset: 0; background: rgba(2, 6, 16, 0.78); backdrop-filter: blur(6px);
     display: none; align-items: center; justify-content: center; z-index: 20;
@@ -126,12 +131,23 @@
       <div class="brand-row">
         <img src="/vidaa/logo.png" alt="VidaaTorrServ" style="width:36px;height:36px;border-radius:9px">
         <h1>VidaaTorrServ</h1>
-        <span id="badge" class="badge">● ОНЛАЙН</span>
+        <span id="badge" class="badge">●</span>
       </div>
       <div class="sub" id="subTitle"></div>
     </div>
     <div class="top-right">
-      <button id="langBtn" class="btn-sm">EN</button>
+      <select id="langSel" class="lang-sel" aria-label="Language">
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ja">🇯🇵 日本語</option>
+      </select>
       <div id="sysChip" class="chip">...</div>
     </div>
   </div>
@@ -204,62 +220,174 @@
 <script>
 const I18N = {
   ru: {
-    online: '● ОНЛАЙН', stopped: '○ ОСТАНОВЛЕН', stop: 'Остановить', start: 'Запустить',
-    sub: 'TorrServer + фикс Dolby Vision для Hisense VIDAA · Бесплатный проект — поддержите автора',
-    addr: 'Адрес для Lampa на телевизоре', web: 'Веб-панель TorrServer: ', copied: 'Скопировано: ',
-    speed: 'СКОРОСТЬ', peers: 'ПИРЫ', torrents: 'ТОРРЕНТЫ', mbs: 'МБ/с', gb: 'ГБ', peersLow: 'пиры',
-    activeTorrents: 'Активные раздачи TorrServer',
-    dTitle: '♥ ПОДДЕРЖАТЬ', dSub: 'Поддержать разработку<br>и новые обновления',
-    dScan: 'Наведите камеру телефона', dBtn: '♥ Поддержать',
-    dFooter: '♥ Поддержать проект: pay.cloudtips.ru/p/3871681d',
-    settings: 'Настройки', help: 'Как это работает',
-    ram: 'ОЗУ свободно', auto: 'Автозапуск', on: 'ВКЛ', off: 'ВЫКЛ', mb: 'МБ',
-    starting: 'TorrServer запускается...', mode: 'MKV + перемотка', noSubs: 'без субтитров', orig: 'оригинал',
-    hints: [
-      '1. В Lampa на Hisense укажите адрес слева',
-      '2. Выберите фильм в 4K Dolby Vision',
-      '3. Сервер на лету уберёт титры — видео пойдёт без зависаний и с перемоткой',
-      '♥ Нравится приложение? Поддержать автора можно по QR-коду справа'
-    ],
-    stTitle: 'Настройки сервера', stProxy: 'Порт прокси (указывать в Lampa)', stTorr: 'Порт встроенного TorrServer',
-    stSubs: 'Убирать встроенные субтитры (фикс VIDAA DV + перемотка)', stAuto: 'Автозапуск при старте системы',
-    cancel: 'Отмена', save: 'Сохранить',
-    hpTitle: 'Как работает VidaaTorrServ', hpClose: 'Понятно',
-    hpBody: '• <b>Встроенный TorrServer</b> качает торрент в буфер и отдаёт поток по локальной сети.<br><br>• <b>DV-прокси</b> на лету вырезает встроенные субтитры из заголовка MKV и видеокластеров, не меняя размер файла и не нагружая процессор — на Hisense VIDAA работает Dolby Vision и перемотка без зависаний.<br><br>• <b>Автозапуск</b> настраивается в окне «Настройки» — работает на Windows, Linux GUI и Linux Console.'
+    online:'● ОНЛАЙН', stopped:'○ ОСТАНОВЛЕН', stop:'Остановить', start:'Запустить',
+    sub:'TorrServer + фикс Dolby Vision для Hisense VIDAA · Бесплатный проект — поддержите автора',
+    addr:'Адрес для Lampa на телевизоре', web:'Веб-панель TorrServer: ', copied:'Скопировано: ',
+    speed:'СКОРОСТЬ', peers:'ПИРЫ', torrents:'ТОРРЕНТЫ', mbs:'МБ/с', gb:'ГБ', peersLow:'пиры',
+    activeTorrents:'Активные раздачи TorrServer', dTitle:'♥ ПОДДЕРЖАТЬ', dSub:'Поддержать разработку<br>и новые обновления',
+    dScan:'Наведите камеру телефона', dBtn:'♥ Поддержать', dFooter:'♥ Поддержать проект: pay.cloudtips.ru/p/3871681d',
+    settings:'Настройки', help:'Как это работает', ram:'ОЗУ', auto:'Автозапуск', on:'ВКЛ', off:'ВЫКЛ', mb:'МБ',
+    starting:'TorrServer запускается...', mode:'MKV + перемотка', noSubs:'без субтитров', orig:'оригинал',
+    hints:['1. В Lampa на Hisense укажите адрес слева','2. Выберите фильм в 4K Dolby Vision','3. Сервер на лету уберёт титры — видео пойдёт без зависаний и с перемоткой','♥ Нравится приложение? Поддержать автора можно по QR-коду справа'],
+    stTitle:'Настройки сервера', stProxy:'Порт прокси (указывать в Lampa)', stTorr:'Порт встроенного TorrServer',
+    stSubs:'Убирать встроенные субтитры (фикс VIDAA)', stAuto:'Автозапуск при старте системы', cancel:'Отмена', save:'Сохранить',
+    hpTitle:'Как работает VidaaTorrServ', hpClose:'Понятно',
+    hpBody:'• <b>Встроенный TorrServer</b> качает торрент в буфер и отдаёт поток по сети.<br><br>• <b>DV-прокси</b> на лету вырезает встроенные субтитры из MKV, сохраняя Dolby Vision и перемотку на Hisense VIDAA.<br><br>• <b>Автозапуск</b> настраивается в окне «Настройки».'
   },
   en: {
-    online: '● ONLINE', stopped: '○ STOPPED', stop: 'Stop', start: 'Start',
-    sub: 'TorrServer + Dolby Vision fix for Hisense VIDAA · Free project — please support the author',
-    addr: 'Lampa Server Address on TV', web: 'TorrServer Web UI: ', copied: 'Copied: ',
-    speed: 'SPEED', peers: 'PEERS', torrents: 'TORRENTS', mbs: 'MB/s', gb: 'GB', peersLow: 'peers',
-    activeTorrents: 'Active TorrServer Streams',
-    dTitle: '♥ SUPPORT', dSub: 'Support development<br>and future updates',
-    dScan: 'Scan with phone camera', dBtn: '♥ Support',
-    dFooter: '♥ Support project: pay.cloudtips.ru/p/3871681d',
-    settings: 'Settings', help: 'How it works',
-    ram: 'Free RAM', auto: 'Autostart', on: 'ON', off: 'OFF', mb: 'MB',
-    starting: 'TorrServer starting...', mode: 'MKV + seek', noSubs: 'no subtitles', orig: 'original',
-    hints: [
-      '1. Enter the left URL in Lampa on your Hisense TV',
-      '2. Pick any 4K Dolby Vision movie',
-      '3. Embedded subtitles are stripped on the fly — smooth playback + seeking',
-      '♥ Like this app? Support the author via the QR code on the right'
-    ],
-    stTitle: 'Server Settings', stProxy: 'Proxy port (enter this in Lampa)', stTorr: 'Built-in TorrServer port',
-    stSubs: 'Strip embedded subtitles (VIDAA DV + seek fix)', stAuto: 'Start automatically on system boot',
-    cancel: 'Cancel', save: 'Save',
-    hpTitle: 'How VidaaTorrServ works', hpClose: 'Got it',
-    hpBody: '• <b>Built-in TorrServer</b> buffers torrents and streams over your local network.<br><br>• <b>Zero-Copy DV Proxy</b> strips embedded subtitles from MKV Tracks and Clusters on the fly without changing file size or CPU load — preserving Dolby Vision and seeking on Hisense VIDAA.<br><br>• <b>Autostart</b> can be toggled in Settings on Windows, Linux GUI, and Linux Console.'
+    online:'● ONLINE', stopped:'○ STOPPED', stop:'Stop', start:'Start',
+    sub:'TorrServer + Dolby Vision fix for Hisense VIDAA · Free project — support the author',
+    addr:'Lampa Server Address on TV', web:'TorrServer Web UI: ', copied:'Copied: ',
+    speed:'SPEED', peers:'PEERS', torrents:'TORRENTS', mbs:'MB/s', gb:'GB', peersLow:'peers',
+    activeTorrents:'Active Torrents', dTitle:'♥ SUPPORT', dSub:'Support development<br>and future updates',
+    dScan:'Scan with phone camera', dBtn:'♥ Support', dFooter:'♥ Support project: pay.cloudtips.ru/p/3871681d',
+    settings:'Settings', help:'How it works', ram:'RAM', auto:'Autostart', on:'ON', off:'OFF', mb:'MB',
+    starting:'TorrServer starting...', mode:'MKV + seek', noSubs:'no subtitles', orig:'original',
+    hints:['1. Enter the left URL in Lampa on Hisense TV','2. Pick any 4K Dolby Vision movie','3. Subtitles are stripped on the fly — smooth playback + seeking','♥ Like this app? Support the author via the QR code on the right'],
+    stTitle:'Server Settings', stProxy:'Proxy port (enter in Lampa)', stTorr:'Built-in TorrServer port',
+    stSubs:'Strip embedded subtitles (VIDAA fix)', stAuto:'Start automatically on boot', cancel:'Cancel', save:'Save',
+    hpTitle:'How VidaaTorrServ works', hpClose:'Got it',
+    hpBody:'• <b>Built-in TorrServer</b> buffers torrents and streams over LAN.<br><br>• <b>Zero-Copy DV Proxy</b> strips MKV subtitles on the fly, preserving Dolby Vision and seeking on Hisense VIDAA.<br><br>• <b>Autostart</b> can be toggled in Settings.'
+  },
+  zh: {
+    online:'● 在线', stopped:'○ 已停止', stop:'停止', start:'启动',
+    sub:'海信 VIDAA 杜比视界修复 + TorrServer · 免费开源项目 — 欢迎支持作者',
+    addr:'电视 Lampa 服务器地址', web:'TorrServer 网页管理: ', copied:'已复制: ',
+    speed:'速度', peers:'节点', torrents:'种子', mbs:'MB/s', gb:'GB', peersLow:'节点',
+    activeTorrents:'当前活跃种子', dTitle:'♥ 支持作者', dSub:'支持项目开发<br>与后续更新',
+    dScan:'使用手机相机扫码', dBtn:'♥ 支持', dFooter:'♥ 支持项目: pay.cloudtips.ru/p/3871681d',
+    settings:'设置', help:'使用说明', ram:'内存', auto:'开机自启', on:'开', off:'关', mb:'MB',
+    starting:'TorrServer 启动中...', mode:'MKV + 快进', noSubs:'无内嵌字幕', orig:'原始流',
+    hints:['1. 在海信电视 Lampa 中填写左侧地址','2. 选择任意 4K 杜比视界影片','3. 实时移除内嵌字幕 — 流畅播放且支持快进','♥ 喜欢本应用？扫描右侧二维码支持作者'],
+    stTitle:'服务器设置', stProxy:'代理端口 (填在 Lampa 中)', stTorr:'内置 TorrServer 端口',
+    stSubs:'移除内嵌字幕 (VIDAA 修复)', stAuto:'开机自动启动', cancel:'取消', save:'保存',
+    hpTitle:'VidaaTorrServ 工作原理', hpClose:'知道了',
+    hpBody:'• <b>内置 TorrServer</b> 缓存种子并通过局域网推流。<br><br>• <b>零拷贝 DV 代理</b> 实时移除 MKV 内嵌字幕，保留杜比视界与进度条拖动。<br><br>• <b>开机自启</b> 可在设置中开关。'
+  },
+  es: {
+    online:'● EN LÍNEA', stopped:'○ DETENIDO', stop:'Detener', start:'Iniciar',
+    sub:'TorrServer + fix Dolby Vision para Hisense VIDAA · Proyecto gratis — apoya al autor',
+    addr:'Dirección para Lampa en TV', web:'Panel TorrServer: ', copied:'Copiado: ',
+    speed:'VELOCIDAD', peers:'PARES', torrents:'TORRENTS', mbs:'MB/s', gb:'GB', peersLow:'pares',
+    activeTorrents:'Torrents activos', dTitle:'♥ APOYAR', dSub:'Apoya el desarrollo<br>y futuras mejoras',
+    dScan:'Escanea con tu móvil', dBtn:'♥ Apoyar', dFooter:'♥ Apoyar proyecto: pay.cloudtips.ru/p/3871681d',
+    settings:'Ajustes', help:'Cómo funciona', ram:'RAM', auto:'Autoinicio', on:'SÍ', off:'NO', mb:'MB',
+    starting:'Iniciando TorrServer...', mode:'MKV + avance', noSubs:'sin subtítulos', orig:'original',
+    hints:['1. Pon la dirección de la izquierda en Lampa','2. Elige una película 4K Dolby Vision','3. Elimina subtítulos al vuelo — sin cortes y con avance rápido','♥ ¿Te gusta la app? Apoya al autor con el QR de la derecha'],
+    stTitle:'Ajustes del servidor', stProxy:'Puerto proxy (para Lampa)', stTorr:'Puerto TorrServer',
+    stSubs:'Quitar subtítulos integrados (fix VIDAA)', stAuto:'Iniciar con el sistema', cancel:'Cancelar', save:'Guardar',
+    hpTitle:'Cómo funciona VidaaTorrServ', hpClose:'Entendido',
+    hpBody:'• <b>TorrServer integrado</b> transmite torrents por red local.<br><br>• <b>Proxy DV Zero-Copy</b> elimina subtítulos MKV al vuelo manteniendo Dolby Vision y avance rápido en Hisense VIDAA.'
+  },
+  hi: {
+    online:'● ऑनलाइन', stopped:'○ बंद', stop:'रोकें', start:'शुरू करें',
+    sub:'Hisense VIDAA के लिए TorrServer + Dolby Vision फ़िक्स · मुफ़्त प्रोजेक्ट — समर्थन करें',
+    addr:'टीवी पर Lampa सर्वर पता', web:'TorrServer वेब: ', copied:'कॉपी किया: ',
+    speed:'गति', peers:'पीयर्स', torrents:'टोरेंट', mbs:'MB/s', gb:'GB', peersLow:'पीयर्स',
+    activeTorrents:'सक्रिय टोरेंट', dTitle:'♥ समर्थन करें', dSub:'विकास और नए अपडेट<br>का समर्थन करें',
+    dScan:'फ़ोन कैमरे से स्कैन करें', dBtn:'♥ समर्थन करें', dFooter:'♥ समर्थन करें: pay.cloudtips.ru/p/3871681d',
+    settings:'सेटिंग्स', help:'कैसे काम करता है', ram:'RAM', auto:'ऑटो-स्टार्ट', on:'चालू', off:'बंद', mb:'MB',
+    starting:'TorrServer शुरू हो रहा है...', mode:'MKV + सीक', noSubs:'बिना सबटाइटल', orig:'मूल',
+    hints:['1. Hisense TV पर Lampa में बाईं ओर का पता डालें','2. कोई भी 4K Dolby Vision फ़िल्म चुनें','3. सबटाइटल अपने आप हट जाएंगे — बिना रुके प्लेबैक और सीक','♥ ऐप पसंद आया? दाईं ओर QR कोड से समर्थन करें'],
+    stTitle:'सर्वर सेटिंग्स', stProxy:'प्रॉक्सी पोर्ट (Lampa के लिए)', stTorr:'TorrServer पोर्ट',
+    stSubs:'सबटाइटल हटाएँ (VIDAA फ़िक्स)', stAuto:'बूट पर ऑटो-स्टार्ट', cancel:'रद्द करें', save:'सहेजें',
+    hpTitle:'VidaaTorrServ कैसे काम करता है', hpClose:'समझ गया',
+    hpBody:'• <b>बिल्ट-इन TorrServer</b> लोकल नेटवर्क पर स्ट्रीम करता है।<br><br>• <b>Zero-Copy DV प्रॉक्सी</b> MKV सबटाइटल हटाकर Hisense VIDAA पर Dolby Vision और सीक चलाता है।'
+  },
+  ar: {
+    rtl: true,
+    online:'● متصل', stopped:'○ متوقف', stop:'إيقاف', start:'تشغيل',
+    sub:'TorrServer + إصلاح Dolby Vision لأجهزة Hisense VIDAA · مشروع مجاني — ادعم المطور',
+    addr:'عنوان خادم Lampa للتلفاز', web:'لوحة TorrServer: ', copied:'تم النسخ: ',
+    speed:'السرعة', peers:'الأقران', torrents:'التورنت', mbs:'MB/s', gb:'GB', peersLow:'أقران',
+    activeTorrents:'التورنتات النشطة', dTitle:'♥ ادعمنا', dSub:'ادعم التطوير<br>والتحديثات القادمة',
+    dScan:'امسح بكاميرا الهاتف', dBtn:'♥ ادعمنا', dFooter:'♥ ادعم المشروع: pay.cloudtips.ru/p/3871681d',
+    settings:'الإعدادات', help:'كيف يعمل', ram:'RAM', auto:'تشغيل تلقائي', on:'نعم', off:'لا', mb:'MB',
+    starting:'جارٍ تشغيل TorrServer...', mode:'MKV + تقديم', noSubs:'بدون ترجمة', orig:'أصلي',
+    hints:['1. أدخل العنوان في Lampa على تلفاز Hisense','2. اختر أي فيلم 4K Dolby Vision','3. تُزال الترجمة المدمجة فورياً — تشغيل سلس مع التقديم','♥ أعجبك التطبيق؟ ادعم المطور عبر رمز QR'],
+    stTitle:'إعدادات الخادم', stProxy:'منفذ البروكسي (لـ Lampa)', stTorr:'منفذ TorrServer',
+    stSubs:'إزالة الترجمة المدمجة (إصلاح VIDAA)', stAuto:'تشغيل تلقائي عند البدء', cancel:'إلغاء', save:'حفظ',
+    hpTitle:'كيف يعمل VidaaTorrServ', hpClose:'حسناً',
+    hpBody:'• <b>TorrServer مدمج</b> يبث التورنت عبر الشبكة المحلية.<br><br>• <b>بروكسي DV</b> يزيل الترجمة المدمجة من MKV للحفاظ على Dolby Vision والتقديم في Hisense VIDAA.'
+  },
+  pt: {
+    online:'● ONLINE', stopped:'○ PARADO', stop:'Parar', start:'Iniciar',
+    sub:'TorrServer + fix Dolby Vision para Hisense VIDAA · Projeto grátis — apoie o autor',
+    addr:'Endereço para Lampa na TV', web:'Painel TorrServer: ', copied:'Copiado: ',
+    speed:'VELOCIDADE', peers:'PARES', torrents:'TORRENTS', mbs:'MB/s', gb:'GB', peersLow:'pares',
+    activeTorrents:'Torrents ativos', dTitle:'♥ APOIAR', dSub:'Apoie o desenvolvimento<br>e novas atualizações',
+    dScan:'Escaneie com o celular', dBtn:'♥ Apoiar', dFooter:'♥ Apoiar projeto: pay.cloudtips.ru/p/3871681d',
+    settings:'Ajustes', help:'Como funciona', ram:'RAM', auto:'Início auto', on:'SIM', off:'NÃO', mb:'MB',
+    starting:'Iniciando TorrServer...', mode:'MKV + avanço', noSubs:'sem legendas', orig:'original',
+    hints:['1. Digite o endereço ao lado no Lampa da TV','2. Escolha um filme 4K Dolby Vision','3. Remove legendas na hora — sem travar e com avanço','♥ Gostou do app? Apoie o autor pelo QR code ao lado'],
+    stTitle:'Configurações', stProxy:'Porta proxy (para Lampa)', stTorr:'Porta TorrServer',
+    stSubs:'Remover legendas embutidas (fix VIDAA)', stAuto:'Iniciar com o sistema', cancel:'Cancelar', save:'Salvar',
+    hpTitle:'Como o VidaaTorrServ funciona', hpClose:'Entendi',
+    hpBody:'• <b>TorrServer integrado</b> faz streaming pela rede local.<br><br>• <b>Proxy DV Zero-Copy</b> remove legendas MKV mantendo Dolby Vision e avanço na Hisense VIDAA.'
+  },
+  fr: {
+    online:'● EN LIGNE', stopped:'○ ARRÊTÉ', stop:'Arrêter', start:'Démarrer',
+    sub:'TorrServer + correctif Dolby Vision pour Hisense VIDAA · Projet gratuit — soutenez l\'auteur',
+    addr:'Adresse pour Lampa sur TV', web:'Interface TorrServer : ', copied:'Copié : ',
+    speed:'VITESSE', peers:'PAIRS', torrents:'TORRENTS', mbs:'Mo/s', gb:'Go', peersLow:'pairs',
+    activeTorrents:'Torrents actifs', dTitle:'♥ SOUTENIR', dSub:'Soutenir le développement<br>et les mises à jour',
+    dScan:'Scannez avec votre téléphone', dBtn:'♥ Soutenir', dFooter:'♥ Soutenir le projet : pay.cloudtips.ru/p/3871681d',
+    settings:'Paramètres', help:'Comment ça marche', ram:'RAM', auto:'Démarrage auto', on:'OUI', off:'NON', mb:'Mo',
+    starting:'Démarrage de TorrServer...', mode:'MKV + avance', noSubs:'sans sous-titres', orig:'original',
+    hints:['1. Saisissez l\'adresse à gauche dans Lampa','2. Lancez un film 4K Dolby Vision','3. Sous-titres retirés à la volée — lecture fluide + avance','♥ Vous aimez l\'app ? Soutenez l\'auteur via le QR code'],
+    stTitle:'Paramètres du serveur', stProxy:'Port proxy (pour Lampa)', stTorr:'Port TorrServer',
+    stSubs:'Retirer les sous-titres intégrés (fix VIDAA)', stAuto:'Démarrage automatique', cancel:'Annuler', save:'Enregistrer',
+    hpTitle:'Fonctionnement de VidaaTorrServ', hpClose:'Compris',
+    hpBody:'• <b>TorrServer intégré</b> diffuse les torrents sur le réseau local.<br><br>• <b>Proxy DV Zero-Copy</b> supprime les sous-titres MKV en conservant Dolby Vision et l\'avance rapide sur Hisense VIDAA.'
+  },
+  de: {
+    online:'● ONLINE', stopped:'○ GESTOPPT', stop:'Stoppen', start:'Starten',
+    sub:'TorrServer + Dolby Vision Fix für Hisense VIDAA · Kostenlos — unterstütze den Autor',
+    addr:'Lampa-Adresse am TV', web:'TorrServer Web-UI: ', copied:'Kopiert: ',
+    speed:'SPEED', peers:'PEERS', torrents:'TORRENTS', mbs:'MB/s', gb:'GB', peersLow:'Peers',
+    activeTorrents:'Aktive Torrents', dTitle:'♥ UNTERSTÜTZEN', dSub:'Entwicklung &<br>Updates unterstützen',
+    dScan:'Mit Smartphone scannen', dBtn:'♥ Unterstützen', dFooter:'♥ Projekt unterstützen: pay.cloudtips.ru/p/3871681d',
+    settings:'Einstellungen', help:'Wie es funktioniert', ram:'RAM', auto:'Autostart', on:'AN', off:'AUS', mb:'MB',
+    starting:'TorrServer startet...', mode:'MKV + Spulen', noSubs:'ohne Untertitel', orig:'Original',
+    hints:['1. Linke Adresse in Lampa auf Hisense TV eingeben','2. 4K Dolby Vision Film auswählen','3. Untertitel werden live entfernt — flüssig + Spulen','♥ Gefällt dir die App? Unterstütze uns per QR-Code rechts'],
+    stTitle:'Server-Einstellungen', stProxy:'Proxy-Port (für Lampa)', stTorr:'TorrServer-Port',
+    stSubs:'Untertitel entfernen (VIDAA-Fix)', stAuto:'Autostart beim Booten', cancel:'Abbrechen', save:'Speichern',
+    hpTitle:'So funktioniert VidaaTorrServ', hpClose:'Verstanden',
+    hpBody:'• <b>Integrierter TorrServer</b> streamt im lokalen Netzwerk.<br><br>• <b>Zero-Copy DV-Proxy</b> entfernt MKV-Untertitel live für Dolby Vision & Spulen auf Hisense VIDAA.'
+  },
+  ja: {
+    online:'● オンライン', stopped:'○ 停止中', stop:'停止', start:'開始',
+    sub:'Hisense VIDAA 向け TorrServer + Dolby Vision 修正 · 無料プロジェクト — 開発を支援',
+    addr:'TV の Lampa サーバーアドレス', web:'TorrServer Web: ', copied:'コピーしました: ',
+    speed:'速度', peers:'ピア', torrents:'トレント', mbs:'MB/s', gb:'GB', peersLow:'ピア',
+    activeTorrents:'アクティブなトレント', dTitle:'♥ 支援する', dSub:'開発と今後の更新を<br>支援してください',
+    dScan:'スマホでスキャン', dBtn:'♥ 支援する', dFooter:'♥ プロジェクトを支援: pay.cloudtips.ru/p/3871681d',
+    settings:'設定', help:'仕組み', ram:'メモリ', auto:'自動起動', on:'ON', off:'OFF', mb:'MB',
+    starting:'TorrServer 起動中...', mode:'MKV + シーク', noSubs:'字幕なし', orig:'オリジナル',
+    hints:['1. Hisense TV の Lampa に左のURLを入力','2. 4K Dolby Vision 作品を選択','3. 埋め込み字幕を即時除去 — 滑らかな再生とシーク','♥ 気に入ったら右のQRコードから支援してください'],
+    stTitle:'サーバー設定', stProxy:'プロキシポート (Lampa用)', stTorr:'TorrServer ポート',
+    stSubs:'埋め込み字幕を除去 (VIDAA修正)', stAuto:'起動時に自動開始', cancel:'キャンセル', save:'保存',
+    hpTitle:'VidaaTorrServ の仕組み', hpClose:'了解',
+    hpBody:'• <b>内蔵 TorrServer</b> が LAN 経由で配信します。<br><br>• <b>ゼロコピー DV プロキシ</b> が MKV 字幕をリアルタイム除去し、Hisense VIDAA で Dolby Vision とシークを維持します。'
   }
 };
 
-let lang = localStorage.getItem('vidaa_lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en');
+function detectLang() {
+  const saved = localStorage.getItem('vidaa_lang');
+  if (saved && I18N[saved]) return saved;
+  const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  if (nav === 'uk' || nav === 'be') return 'ru';
+  return I18N[nav] ? nav : 'en';
+}
+
+let lang = detectLang();
 let lastState = null;
 
 function applyStaticLang() {
-  const L = I18N[lang];
+  const L = I18N[lang] || I18N.en;
   document.documentElement.lang = lang;
-  document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
+  document.documentElement.dir = L.rtl ? 'rtl' : 'ltr';
+  document.getElementById('langSel').value = lang;
   document.getElementById('subTitle').textContent = L.sub;
   document.getElementById('lblAddr').textContent = L.addr;
   document.getElementById('kSpeed').textContent = L.speed;
@@ -289,7 +417,7 @@ function applyStaticLang() {
 }
 
 function renderState(s) {
-  const L = I18N[lang];
+  const L = I18N[lang] || I18N.en;
   const b = document.getElementById('badge');
   b.textContent = s.running ? L.online : L.stopped;
   b.className = s.running ? 'badge' : 'badge off';
@@ -323,8 +451,8 @@ async function poll() {
   } catch {}
 }
 
-document.getElementById('langBtn').onclick = () => {
-  lang = lang === 'ru' ? 'en' : 'ru';
+document.getElementById('langSel').onchange = (e) => {
+  lang = e.target.value;
   localStorage.setItem('vidaa_lang', lang);
   applyStaticLang();
 };

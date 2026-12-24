@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $RepoRaw = 'https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop'
 $InstallDir = Join-Path $env:LOCALAPPDATA 'VIDAA-DV-Server'
 $SrcDir = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { '' }
-Write-Host "=== VIDAA DV Server: Windows Installer ===" -ForegroundColor Cyan
+Write-Host "=== VidaaTorrServ: Windows Installer ===" -ForegroundColor Cyan
 
 # 1. Auto-install Node.js via winget if missing
 $node = Get-Command node -ErrorAction SilentlyContinue
@@ -21,7 +21,7 @@ $nodeExe = $node.Source
 
 # 2. Copy local files or download from GitHub
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
-foreach ($f in @('vidaa-dv-server.js', 'ui.html', 'qr_donate.png')) {
+foreach ($f in @('vidaa-dv-server.js', 'ui.html', 'qr_donate.png', 'logo.png', 'logo.ico')) {
     $dst = Join-Path $InstallDir $f
     $local = if ($SrcDir) { Join-Path $SrcDir $f } else { '' }
     if ($local -and (Test-Path $local)) {
@@ -38,14 +38,15 @@ $scriptPath = Join-Path $InstallDir 'vidaa-dv-server.js'
 
 # 4. Create Desktop & Start Menu shortcuts
 $ws = New-Object -ComObject WScript.Shell
-$desktopLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'VIDAA DV Server.lnk'
-$startMenuLnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\VIDAA DV Server.lnk'
+$desktopLnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'VidaaTorrServ.lnk'
+$startMenuLnk = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\VidaaTorrServ.lnk'
 foreach ($lnkPath in @($desktopLnk, $startMenuLnk)) {
     $sc = $ws.CreateShortcut($lnkPath)
     $sc.TargetPath = 'wscript.exe'
     $sc.Arguments = "`"$vbsGui`""
     $sc.WorkingDirectory = $InstallDir
-    $sc.Description = 'VIDAA DV Server (TorrServer + Dolby Vision Proxy)'
+    $sc.IconLocation = "$InstallDir\logo.ico,0"
+    $sc.Description = 'VidaaTorrServ (TorrServer + Dolby Vision Proxy)'
     $sc.Save()
 }
 Write-Host "Shortcuts created: Desktop & Start Menu" -ForegroundColor Green

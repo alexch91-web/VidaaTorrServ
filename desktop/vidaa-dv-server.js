@@ -9,8 +9,9 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const { Transform } = require('stream');
 
-const APP_VERSION = '1.6.0';
-const DONATE_URL = 'https://pay.cloudtips.ru/p/3871681d';
+const APP_VERSION = '1.6.1';
+const DONATE_URL_RU = 'https://pay.cloudtips.ru/p/3871681d';
+const DONATE_URL_INTL = 'https://boosty.to/alexch911/donate';
 const APP_DIR = __dirname;
 const DATA_DIR = process.platform === 'win32'
   ? path.join(process.env.LOCALAPPDATA || os.homedir(), 'VIDAA-DV-Server')
@@ -732,6 +733,12 @@ function createServer() {
       return res.end(png);
     }
 
+    if (req.url === '/vidaa/qr_intl.png') {
+      const png = fs.readFileSync(path.join(APP_DIR, 'qr_donate_intl.png'));
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'max-age=86400' });
+      return res.end(png);
+    }
+
     if (req.url === '/vidaa/logo.png') {
       const png = fs.readFileSync(path.join(APP_DIR, 'logo.png'));
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'max-age=86400' });
@@ -756,7 +763,8 @@ function createServer() {
         platform: process.platform,
         torrVersion: ver ? ver.trim() : null,
         ramFreeMb: Math.round(os.freemem() / 1048576),
-        donateUrl: DONATE_URL,
+        donateUrl: DONATE_URL_RU,
+        donateUrlIntl: DONATE_URL_INTL,
         torrents: torrents.slice(0, 8).map((t) => ({
           title: t.title || t.name || 'Без названия',
           peers: t.active_peers || 0,
@@ -845,7 +853,9 @@ const CLI_I18N = {
 function startCliMonitor() {
   const argLang = (process.argv.find((a) => a.startsWith('--lang=')) || '').slice(7).toLowerCase();
   const envLang = String(process.env.LC_ALL || process.env.LANG || 'en').slice(0, 2).toLowerCase();
-  const L = CLI_I18N[argLang] || CLI_I18N[envLang] || CLI_I18N.en;
+  const code = CLI_I18N[argLang] ? argLang : (CLI_I18N[envLang] ? envLang : 'en');
+  const L = CLI_I18N[code];
+  const donateUrl = code === 'ru' ? DONATE_URL_RU : DONATE_URL_INTL;
   const printStatus = async () => {
     const ver = await localTorrRequest('GET', '/echo');
     const ip = getLocalIp();
@@ -858,7 +868,7 @@ function startCliMonitor() {
     console.log(`║  ${L[4]}:  http://${ip}:${cfg.torrPort}`);
     console.log(`║  ${L[5]}:  ${isAutostartEnabled() ? L[6] : L[7]}`);
     console.log('╠══════════════════════════════════════════════════════════════╣');
-    console.log(`║  ♥ ${L[8]}:  ${DONATE_URL}`);
+    console.log(`║  ♥ ${L[8]}:  ${donateUrl}`);
     console.log('╚══════════════════════════════════════════════════════════════╝');
     console.log(L[9]);
   };

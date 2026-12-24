@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VIDAA DV Server</title>
+<title>VidaaTorrServ</title>
+<link rel="icon" type="image/png" href="/vidaa/logo.png">
 <style>
   :root {
     --bg: #060A14;
@@ -123,7 +124,8 @@
   <div class="topbar">
     <div>
       <div class="brand-row">
-        <h1>VIDAA DV Server</h1>
+        <img src="/vidaa/logo.png" alt="VidaaTorrServ" style="width:36px;height:36px;border-radius:9px">
+        <h1>VidaaTorrServ</h1>
         <span id="badge" class="badge">● ОНЛАЙН</span>
       </div>
       <div class="sub" id="subTitle"></div>
@@ -222,7 +224,7 @@ const I18N = {
     stTitle: 'Настройки сервера', stProxy: 'Порт прокси (указывать в Lampa)', stTorr: 'Порт встроенного TorrServer',
     stSubs: 'Убирать встроенные субтитры (фикс VIDAA DV + перемотка)', stAuto: 'Автозапуск при старте системы',
     cancel: 'Отмена', save: 'Сохранить',
-    hpTitle: 'Как работает VIDAA DV Server', hpClose: 'Понятно',
+    hpTitle: 'Как работает VidaaTorrServ', hpClose: 'Понятно',
     hpBody: '• <b>Встроенный TorrServer</b> качает торрент в буфер и отдаёт поток по локальной сети.<br><br>• <b>DV-прокси</b> на лету вырезает встроенные субтитры из заголовка MKV и видеокластеров, не меняя размер файла и не нагружая процессор — на Hisense VIDAA работает Dolby Vision и перемотка без зависаний.<br><br>• <b>Автозапуск</b> настраивается в окне «Настройки» — работает на Windows, Linux GUI и Linux Console.'
   },
   en: {
@@ -246,7 +248,7 @@ const I18N = {
     stTitle: 'Server Settings', stProxy: 'Proxy port (enter this in Lampa)', stTorr: 'Built-in TorrServer port',
     stSubs: 'Strip embedded subtitles (VIDAA DV + seek fix)', stAuto: 'Start automatically on system boot',
     cancel: 'Cancel', save: 'Save',
-    hpTitle: 'How VIDAA DV Server works', hpClose: 'Got it',
+    hpTitle: 'How VidaaTorrServ works', hpClose: 'Got it',
     hpBody: '• <b>Built-in TorrServer</b> buffers torrents and streams over your local network.<br><br>• <b>Zero-Copy DV Proxy</b> strips embedded subtitles from MKV Tracks and Clusters on the fly without changing file size or CPU load — preserving Dolby Vision and seeking on Hisense VIDAA.<br><br>• <b>Autostart</b> can be toggled in Settings on Windows, Linux GUI, and Linux Console.'
   }
 };

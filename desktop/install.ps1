@@ -1,7 +1,5 @@
-﻿param(
-    [switch]$NoAutostart,
-    [switch]$NoLaunch
-)
+﻿$NoAutostart = $args -contains '-NoAutostart'
+$NoLaunch = $args -contains '-NoLaunch'
 $ErrorActionPreference = 'Stop'
 
 $RepoRaw = 'https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop'

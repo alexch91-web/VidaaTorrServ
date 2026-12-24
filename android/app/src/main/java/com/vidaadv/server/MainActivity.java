@@ -54,8 +54,21 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
-    private static final String DONATE_URL = "https://pay.cloudtips.ru/p/3871681d";
+    private static final String DONATE_URL_RU = "https://pay.cloudtips.ru/p/3871681d";
+    private static final String DONATE_URL_INTL = "https://boosty.to/alexch911/donate";
     private String lang = "ru";
+
+    private String donateUrl() {
+        return "ru".equals(lang) ? DONATE_URL_RU : DONATE_URL_INTL;
+    }
+
+    private String donateShort() {
+        return "ru".equals(lang) ? "pay.cloudtips.ru/p/3871681d" : "boosty.to/alexch911/donate";
+    }
+
+    private int donateQrRes() {
+        return "ru".equals(lang) ? R.drawable.qr_donate : R.drawable.qr_donate_intl;
+    }
 
     private String s(String key) {
         return Strings.get(lang, key);
@@ -270,7 +283,7 @@ public class MainActivity extends Activity {
         donateCard.addView(donateSub);
 
         ImageView mainQr = new ImageView(this);
-        mainQr.setImageResource(R.drawable.qr_donate);
+        mainQr.setImageResource(donateQrRes());
         mainQr.setScaleType(ImageView.ScaleType.FIT_CENTER);
         mainQr.setPadding(dp(8), dp(8), dp(8), dp(8));
         mainQr.setBackground(makePillBg("#FFFFFFFF", "#44F59E0B", 14));
@@ -281,7 +294,7 @@ public class MainActivity extends Activity {
         qrScanHint.setPadding(0, dp(8), 0, dp(2));
         donateCard.addView(qrScanHint);
 
-        TextView qrUrlText = makeText("pay.cloudtips.ru/p/3871681d", 11, Color.parseColor("#FDE68A"), fontSemiBold);
+        TextView qrUrlText = makeText(donateShort(), 11, Color.parseColor("#FDE68A"), fontSemiBold);
         qrUrlText.setSingleLine(true);
         donateCard.addView(qrUrlText);
 
@@ -517,7 +530,7 @@ public class MainActivity extends Activity {
         box.addView(desc);
 
         ImageView qr = new ImageView(this);
-        qr.setImageResource(R.drawable.qr_donate);
+        qr.setImageResource(donateQrRes());
         qr.setScaleType(ImageView.ScaleType.FIT_CENTER);
         qr.setPadding(dp(10), dp(10), dp(10), dp(10));
         qr.setBackground(makePillBg("#FFFFFFFF", "#33FFFFFF", 14));
@@ -526,7 +539,8 @@ public class MainActivity extends Activity {
         qrLp.bottomMargin = dp(12);
         box.addView(qr, qrLp);
 
-        TextView link = makeText(DONATE_URL, 14, Color.parseColor("#38BDF8"), fontSemiBold);
+        final String url = donateUrl();
+        TextView link = makeText(url, 14, Color.parseColor("#38BDF8"), fontSemiBold);
         link.setGravity(Gravity.CENTER);
         box.addView(link);
 
@@ -535,9 +549,9 @@ public class MainActivity extends Activity {
                 .setView(box)
                 .setPositiveButton(s("open_link"), (d, w) -> {
                     try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(DONATE_URL)));
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
                     } catch (Exception e) {
-                        Toast.makeText(this, DONATE_URL, Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, url, Toast.LENGTH_LONG).show();
                     }
                 })
                 .setNegativeButton(s("close"), null)

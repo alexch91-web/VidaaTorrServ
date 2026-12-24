@@ -54,7 +54,7 @@ NODE_BIN="$(command -v node)"
 
 # 2. Copy local files or download from GitHub
 mkdir -p "$INSTALL_DIR" "$HOME/.local/bin"
-for f in vidaa-dv-server.js ui.html qr_donate.png logo.png; do
+for f in vidaa-dv-server.js ui.html qr_donate.png qr_donate_intl.png logo.png; do
   if [ -n "$SRC_DIR" ] && [ -f "$SRC_DIR/$f" ]; then
     cp -f "$SRC_DIR/$f" "$INSTALL_DIR/$f"
   else

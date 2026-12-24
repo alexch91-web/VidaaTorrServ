@@ -31,7 +31,7 @@
 **VidaaTorrServ** bundles **TorrServer (MatriX)** with a **Zero-Copy MKV Proxy** that strips subtitle tracks from MKV `Tracks` headers and wipes subtitle blocks inside `Cluster`s to equal-length `Void` elements on the fly — keeping exact file size, near-zero CPU usage, full **Dolby Vision**, and instant **HTTP Range seeking**. Built-in **RU / EN** interface.
 
 ### 📱 Android (TV Boxes, Phones, Tablets)
-Download the latest APK from [**Releases**](https://github.com/alexch91-web/vidaa-dv-server/releases/latest):
+Download the latest APK from [**Releases**](https://github.com/alexch91-web/VidaaTorrServ/releases/latest):
 - **`VidaaTorrServ-arm64.apk`** — for modern 64-bit Android / Android TV devices (Shield, Mi Box, phones, etc.)
 - **`VidaaTorrServ-armv7.apk`** — for 32-bit Android TV boxes (X96Q, H96, etc.)
 
@@ -40,19 +40,19 @@ Open **VidaaTorrServ** and enter the displayed URL (`http://<IP>:8091`) in **Lam
 ### 💻 Windows — One-Command Install (PowerShell)
 Auto-installs Node.js (via `winget`), downloads TorrServer, creates Desktop & Start Menu shortcuts with icon, enables autostart, and launches the GUI:
 ```powershell
-irm https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop/install.ps1 | iex
+irm https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop/install.ps1 | iex
 ```
 
 ### 🐧 Linux Desktop (GUI) — One-Command Install
 Auto-installs dependencies (`nodejs`, `curl` via `apt`/`dnf`/`pacman`/`apk`/`zypper`), downloads TorrServer for `amd64`/`arm64`/`armv7`, creates `.desktop` shortcuts with icon, and enables autostart:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop/install.sh | bash -s -- --gui
+curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop/install.sh | bash -s -- --gui
 ```
 
 ### 🖥️ Linux Console (Headless / Raspberry Pi / Server / SSH) — One-Command Install
 Auto-installs dependencies, sets up and starts a `systemd` autostart service, and adds `vidaa-dv-server --cli`:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop/install.sh | bash -s -- --cli
+curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop/install.sh | bash -s -- --cli
 ```
 
 ### ⚙️ Autostart Control

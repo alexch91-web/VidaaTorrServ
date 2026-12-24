@@ -19,7 +19,7 @@ $nodeExe = $node.Source
 
 # 2. Copy local files or download from GitHub
 New-Item -ItemType Directory -Force $InstallDir | Out-Null
-foreach ($f in @('vidaa-dv-server.js', 'ui.html', 'qr_donate.png', 'logo.png', 'logo.ico')) {
+foreach ($f in @('vidaa-dv-server.js', 'ui.html', 'qr_donate.png', 'qr_donate_intl.png', 'logo.png', 'logo.ico')) {
     $dst = Join-Path $InstallDir $f
     $local = if ($SrcDir) { Join-Path $SrcDir $f } else { '' }
     if ($local -and (Test-Path $local)) {

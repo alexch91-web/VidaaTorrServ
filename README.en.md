@@ -16,10 +16,10 @@
 <p align="center">
   <b>♥ Support the Project ♥</b><br>
   Free open-source project. If it helped you watch 4K Dolby Vision smoothly — please support development!<br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d">
-    <img src="assets/qr_donate.png" width="180" alt="QR Support" />
+  <a href="https://boosty.to/alexch911/donate">
+    <img src="assets/qr_donate_intl.png" width="180" alt="QR Support" />
   </a><br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>👉 https://pay.cloudtips.ru/p/3871681d 👈</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>👉 https://boosty.to/alexch911/donate 👈</b></a>
 </p>
 
 ---
@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/des
 
 <p align="center">
   <b>♥ Support the Project ♥</b><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>https://pay.cloudtips.ru/p/3871681d</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>https://boosty.to/alexch911/donate</b></a>
 </p>
 
 <sub>Disclaimer: VidaaTorrServ is an independent open-source project powered by TorrServer. Not affiliated with Hisense, VIDAA USA, or Dolby Laboratories.</sub>

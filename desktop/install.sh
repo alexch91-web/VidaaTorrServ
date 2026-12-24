@@ -111,7 +111,25 @@ if [ "$AUTOSTART" = "on" ]; then
 fi
 
 echo ""
-echo "Done! Р Р†РІвЂћСћРўС’ Support / Р В РЎСџР В РЎвЂўР В РўвЂР В РўвЂР В Р’ВµР РЋР вЂљР В Р’В¶Р В Р’В°Р РЋРІР‚С™Р РЋР Р‰: https://pay.cloudtips.ru/p/3871681d"
+# 6. Create uninstaller
+cat > "$INSTALL_DIR/uninstall.sh" <<'UEOF'
+#!/usr/bin/env bash
+set -euo pipefail
+systemctl --user disable --now vidaa-dv-server.service 2>/dev/null || true
+[ "$(id -u)" -eq 0 ] && systemctl disable --now vidaa-dv-server.service 2>/dev/null || true
+pkill -f "vidaa-dv-server.js" 2>/dev/null || true
+pkill -f "TorrServer-linux" 2>/dev/null || true
+rm -f "$HOME/.config/autostart/vidaa-dv-server.desktop" \
+      "$HOME/.config/systemd/user/vidaa-dv-server.service" \
+      "$HOME/.local/share/applications/vidaa-dv-server.desktop" \
+      "$HOME/Desktop/VidaaTorrServ.desktop" \
+      "$HOME/.local/bin/vidaa-dv-server"
+rm -rf "$HOME/.local/share/vidaa-dv-server"
+echo "VidaaTorrServ uninstalled."
+UEOF
+chmod +x "$INSTALL_DIR/uninstall.sh"
+
+echo "Done! Support: https://pay.cloudtips.ru/p/3871681d"
 if [ "$MODE" = "gui" ]; then
   nohup "$NODE_BIN" "$INSTALL_DIR/vidaa-dv-server.js" --gui >/dev/null 2>&1 &
 else

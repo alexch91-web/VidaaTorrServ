@@ -16,10 +16,10 @@
 <p align="center">
   <b>♥ प्रोजेक्ट का समर्थन करें ♥</b><br>
   मुफ़्त ओपन-सोर्स प्रोजेक्ट। यदि इसने आपको 4K Dolby Vision बिना रुके देखने में मदद की, तो कृपया विकास का समर्थन करें!<br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d">
-    <img src="../assets/qr_donate.png" width="180" alt="QR Support" />
+  <a href="https://boosty.to/alexch911/donate">
+    <img src="../assets/qr_donate_intl.png" width="180" alt="QR Support" />
   </a><br><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>👉 https://pay.cloudtips.ru/p/3871681d 👈</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>👉 https://boosty.to/alexch911/donate 👈</b></a>
 </p>
 
 ---
@@ -49,7 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/des
 
 <p align="center">
   <b>♥ प्रोजेक्ट का समर्थन करें ♥</b><br>
-  <a href="https://pay.cloudtips.ru/p/3871681d"><b>https://pay.cloudtips.ru/p/3871681d</b></a>
+  <a href="https://boosty.to/alexch911/donate"><b>https://boosty.to/alexch911/donate</b></a>
 </p>
 
 <sub>अस्वीकरण: VidaaTorrServ एक स्वतंत्र ओपन-सोर्स प्रोजेक्ट है। Hisense, VIDAA USA या Dolby से संबद्ध नहीं है।</sub>

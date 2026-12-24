@@ -139,16 +139,28 @@ function setAutostart(enable, mode) {
   return false;
 }
 
-// --- Network helper ---
+// --- Network helper (prefers real LAN IP over VPN/TUN/WSL virtual adapters) ---
 function getLocalIp() {
   const ifaces = os.networkInterfaces();
-  for (const list of Object.values(ifaces)) {
+  const candidates = [];
+  for (const [name, list] of Object.entries(ifaces)) {
     if (!list) continue;
+    const low = name.toLowerCase();
+    const isVirtual = /tun|tap|vpn|wsl|docker|vethernet|virtual|vmware|vbox|tailscale|zerotier|sing|clash|meta|wireguard|wg\d/.test(low);
     for (const info of list) {
-      if (info.family === 'IPv4' && !info.internal) return info.address;
+      if (info.family !== 'IPv4' || info.internal) continue;
+      const ip = info.address;
+      if (ip.startsWith('169.254.') || ip.startsWith('198.18.') || ip.startsWith('198.19.')) continue;
+      let score = isVirtual ? 10 : 0;
+      if (ip.startsWith('192.168.')) score += 1;
+      else if (ip.startsWith('10.')) score += 2;
+      else if (/^172\.(1[6-9]|2\d|3[01])\./.test(ip)) score += 3;
+      else score += 5;
+      candidates.push({ ip, score });
     }
   }
-  return '127.0.0.1';
+  candidates.sort((a, b) => a.score - b.score);
+  return candidates.length ? candidates[0].ip : '127.0.0.1';
 }
 
 // --- TorrServer binary management ---
@@ -854,6 +866,17 @@ function startCliMonitor() {
   setInterval(printStatus, 5000);
 }
 
+function checkAlreadyRunning(port) {
+  return new Promise((resolve) => {
+    const req = http.get({ hostname: '127.0.0.1', port, path: '/vidaa/api/status', timeout: 500 }, (res) => {
+      res.resume();
+      resolve(res.statusCode === 200);
+    });
+    req.on('error', () => resolve(false));
+    req.on('timeout', () => { req.destroy(); resolve(false); });
+  });
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const autoIdx = args.indexOf('--autostart');
@@ -867,16 +890,26 @@ async function main() {
 
   const isCli = args.includes('--cli') || args.includes('--console') || (!args.includes('--gui') && isHeadlessLinux());
   const isBg = args.includes('--bg');
+  const uiUrl = `http://127.0.0.1:${cfg.proxyPort}/vidaa`;
+
+  // If already running in background, just open the GUI window (or attach CLI) instead of crashing with EADDRINUSE
+  if (await checkAlreadyRunning(cfg.proxyPort)) {
+    if (isCli && !isBg) {
+      startCliMonitor();
+    } else if (!isBg) {
+      openGuiWindow(uiUrl);
+    }
+    return;
+  }
 
   await startTorrServer();
   httpServer = createServer();
   await new Promise((resolve) => httpServer.listen(cfg.proxyPort, '0.0.0.0', resolve));
 
-  const uiUrl = `http://127.0.0.1:${cfg.proxyPort}/vidaa`;
   if (isCli && !isBg) {
     startCliMonitor();
   } else if (!isBg) {
-    console.log(`VIDAA DV Server running at http://${getLocalIp()}:${cfg.proxyPort} (UI: ${uiUrl})`);
+    console.log(`VidaaTorrServ running at http://${getLocalIp()}:${cfg.proxyPort} (UI: ${uiUrl})`);
     openGuiWindow(uiUrl);
   }
 

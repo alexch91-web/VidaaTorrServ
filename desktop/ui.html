@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIDAA DV Server</title>
+<style>
+  :root {
+    --bg: #060A14;
+    --card: rgba(11, 18, 32, 0.78);
+    --stroke: rgba(255, 255, 255, 0.14);
+    --amber: #FBBF24;
+    --cyan: #38BDF8;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 85%, rgba(56, 189, 248, 0.22), transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(139, 92, 246, 0.20), transparent 50%),
+      radial-gradient(ellipse at 70% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+      var(--bg);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 26px;
+    gap: 18px;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  h1 { font-size: 24px; letter-spacing: 0.03em; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+    background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(74, 222, 128, 0.45); color: #4ADE80;
+  }
+  .badge.off { background: rgba(239, 68, 68, 0.15); border-color: rgba(248, 113, 113, 0.45); color: #F87171; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .chip {
+    font-size: 12px; color: #CBD5E1; padding: 7px 14px; border-radius: 18px;
+    background: rgba(15, 23, 42, 0.65); border: 1px solid var(--stroke); white-space: nowrap;
+  }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr 0.78fr; gap: 16px; flex: 1; min-height: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--stroke); border-radius: 20px;
+    padding: 20px; display: flex; flex-direction: column; backdrop-filter: blur(12px);
+  }
+  .card.donate {
+    background: rgba(20, 27, 45, 0.88); border-color: rgba(245, 158, 11, 0.55);
+    align-items: center; text-align: center;
+  }
+  .label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+  .url-box {
+    margin: 10px 0 14px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(56, 189, 248, 0.22); border: 1px solid rgba(56, 189, 248, 0.45);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .url-box:hover { background: rgba(56, 189, 248, 0.32); }
+  .url-main { font-size: 21px; font-weight: 700; }
+  .url-web { font-size: 12px; color: #BAE6FD; margin-top: 4px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile {
+    background: rgba(30, 41, 59, 0.55); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px; padding: 11px 12px;
+  }
+  .tile .k { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
+  .tile .v { font-size: 15px; font-weight: 700; margin-top: 4px; white-space: nowrap; }
+  .spacer { flex: 1; }
+  .mode { font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; overflow-y: auto; flex: 1; }
+  .row {
+    background: rgba(30, 41, 59, 0.45); border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px; padding: 11px 13px; font-size: 13px; color: #CBD5E1; line-height: 1.4;
+  }
+  .row strong { color: #fff; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row small { color: var(--muted); font-size: 12px; }
+  .qr-wrap {
+    background: #fff; padding: 10px; border-radius: 14px; margin: 12px 0 8px;
+    border: 2px solid rgba(245, 158, 11, 0.35);
+  }
+  .qr-wrap img { display: block; width: 156px; height: 156px; }
+  .donate-title { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--amber); }
+  .donate-sub { font-size: 12px; color: #E2E8F0; margin-top: 5px; line-height: 1.35; }
+  .donate-link { font-size: 12px; font-weight: 600; color: #FDE68A; text-decoration: none; margin-top: 4px; }
+  .bottom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  button, .btn {
+    font: inherit; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none;
+    padding: 10px 20px; border-radius: 24px; cursor: pointer;
+    background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  button:hover, .btn:hover { background: rgba(56, 189, 248, 0.35); border-color: var(--cyan); }
+  .btn-sm { font-size: 12px; padding: 6px 13px; }
+  .btn-accent {
+    background: rgba(245, 158, 11, 0.32); border-color: rgba(251, 146, 60, 0.75); color: #FEF3C7;
+  }
+  .btn-accent:hover { background: rgba(245, 158, 11, 0.58); border-color: var(--amber); }
+  .footer-donate { margin-left: auto; font-size: 12px; color: #FDE68A; text-decoration: none; }
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(2, 6, 16, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 20;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: #0F172A; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px;
+    padding: 24px; width: 420px; max-width: 92vw;
+  }
+  .modal h2 { font-size: 18px; margin-bottom: 14px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .field input[type="number"] {
+    width: 100%; padding: 9px 12px; border-radius: 10px; font-size: 14px;
+    background: #1E293B; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
+  }
+  .check { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 10px 0; cursor: pointer; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <div class="brand-row">
+        <h1>VIDAA DV Server</h1>
+        <span id="badge" class="badge">● ОНЛАЙН</span>
+      </div>
+      <div class="sub" id="subTitle"></div>
+    </div>
+    <div class="top-right">
+      <button id="langBtn" class="btn-sm">EN</button>
+      <div id="sysChip" class="chip">...</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label" id="lblAddr"></div>
+      <div class="url-box" id="urlBox">
+        <div class="url-main" id="lampaUrl">http://...</div>
+        <div class="url-web" id="torrUrl">...</div>
+      </div>
+      <div class="metrics">
+        <div class="tile"><div class="k" id="kSpeed"></div><div class="v" id="mSpeed">0.0</div></div>
+        <div class="tile"><div class="k" id="kPeers"></div><div class="v" id="mPeers">0</div></div>
+        <div class="tile"><div class="k" id="kCount"></div><div class="v" id="mCount">0</div></div>
+      </div>
+      <div class="spacer"></div>
+      <div class="mode" id="modeInfo">...</div>
+    </div>
+
+    <div class="card">
+      <div class="label" id="lblTorrents"></div>
+      <div class="list" id="torrents"></div>
+    </div>
+
+    <div class="card donate">
+      <div class="donate-title" id="dTitle"></div>
+      <div class="donate-sub" id="dSub"></div>
+      <div class="qr-wrap"><img src="/vidaa/qr.png" alt="QR Support"></div>
+      <div style="font-size:11px;color:var(--muted)" id="dScan"></div>
+      <a class="donate-link" href="https://pay.cloudtips.ru/p/3871681d" target="_blank">pay.cloudtips.ru/p/3871681d</a>
+      <div class="spacer"></div>
+      <a class="btn btn-accent" id="dCardBtn" style="width:100%;margin-top:10px" href="https://pay.cloudtips.ru/p/3871681d" target="_blank"></a>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button id="toggleBtn"></button>
+    <button id="settingsBtn"></button>
+    <button id="helpBtn"></button>
+    <a class="btn btn-accent" id="dBotBtn" href="https://pay.cloudtips.ru/p/3871681d" target="_blank"></a>
+    <a class="footer-donate" id="dFooter" href="https://pay.cloudtips.ru/p/3871681d" target="_blank"></a>
+  </div>
+
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal">
+      <h2 id="stTitle"></h2>
+      <div class="field"><label id="stProxyLbl"></label><input type="number" id="inProxy"></div>
+      <div class="field"><label id="stTorrLbl"></label><input type="number" id="inTorr"></div>
+      <label class="check"><input type="checkbox" id="inSubs"> <span id="stSubsLbl"></span></label>
+      <label class="check"><input type="checkbox" id="inAuto"> <span id="stAutoLbl"></span></label>
+      <div class="modal-actions">
+        <button id="cancelSettings"></button>
+        <button class="btn-accent" id="saveSettings"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="helpModal">
+    <div class="modal">
+      <h2 id="hpTitle"></h2>
+      <p id="hpBody" style="font-size:13px;color:#CBD5E1;line-height:1.55"></p>
+      <div class="modal-actions">
+        <a class="btn btn-accent" id="hpDonate" href="https://pay.cloudtips.ru/p/3871681d" target="_blank"></a>
+        <button id="closeHelp"></button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const I18N = {
+  ru: {
+    online: '● ОНЛАЙН', stopped: '○ ОСТАНОВЛЕН', stop: 'Остановить', start: 'Запустить',
+    sub: 'TorrServer + фикс Dolby Vision для Hisense VIDAA · Бесплатный проект — поддержите автора',
+    addr: 'Адрес для Lampa на телевизоре', web: 'Веб-панель TorrServer: ', copied: 'Скопировано: ',
+    speed: 'СКОРОСТЬ', peers: 'ПИРЫ', torrents: 'ТОРРЕНТЫ', mbs: 'МБ/с', gb: 'ГБ', peersLow: 'пиры',
+    activeTorrents: 'Активные раздачи TorrServer',
+    dTitle: '♥ ПОДДЕРЖАТЬ', dSub: 'Поддержать разработку<br>и новые обновления',
+    dScan: 'Наведите камеру телефона', dBtn: '♥ Поддержать',
+    dFooter: '♥ Поддержать проект: pay.cloudtips.ru/p/3871681d',
+    settings: 'Настройки', help: 'Как это работает',
+    ram: 'ОЗУ свободно', auto: 'Автозапуск', on: 'ВКЛ', off: 'ВЫКЛ', mb: 'МБ',
+    starting: 'TorrServer запускается...', mode: 'MKV + перемотка', noSubs: 'без субтитров', orig: 'оригинал',
+    hints: [
+      '1. В Lampa на Hisense укажите адрес слева',
+      '2. Выберите фильм в 4K Dolby Vision',
+      '3. Сервер на лету уберёт титры — видео пойдёт без зависаний и с перемоткой',
+      '♥ Нравится приложение? Поддержать автора можно по QR-коду справа'
+    ],
+    stTitle: 'Настройки сервера', stProxy: 'Порт прокси (указывать в Lampa)', stTorr: 'Порт встроенного TorrServer',
+    stSubs: 'Убирать встроенные субтитры (фикс VIDAA DV + перемотка)', stAuto: 'Автозапуск при старте системы',
+    cancel: 'Отмена', save: 'Сохранить',
+    hpTitle: 'Как работает VIDAA DV Server', hpClose: 'Понятно',
+    hpBody: '• <b>Встроенный TorrServer</b> качает торрент в буфер и отдаёт поток по локальной сети.<br><br>• <b>DV-прокси</b> на лету вырезает встроенные субтитры из заголовка MKV и видеокластеров, не меняя размер файла и не нагружая процессор — на Hisense VIDAA работает Dolby Vision и перемотка без зависаний.<br><br>• <b>Автозапуск</b> настраивается в окне «Настройки» — работает на Windows, Linux GUI и Linux Console.'
+  },
+  en: {
+    online: '● ONLINE', stopped: '○ STOPPED', stop: 'Stop', start: 'Start',
+    sub: 'TorrServer + Dolby Vision fix for Hisense VIDAA · Free project — please support the author',
+    addr: 'Lampa Server Address on TV', web: 'TorrServer Web UI: ', copied: 'Copied: ',
+    speed: 'SPEED', peers: 'PEERS', torrents: 'TORRENTS', mbs: 'MB/s', gb: 'GB', peersLow: 'peers',
+    activeTorrents: 'Active TorrServer Streams',
+    dTitle: '♥ SUPPORT', dSub: 'Support development<br>and future updates',
+    dScan: 'Scan with phone camera', dBtn: '♥ Support',
+    dFooter: '♥ Support project: pay.cloudtips.ru/p/3871681d',
+    settings: 'Settings', help: 'How it works',
+    ram: 'Free RAM', auto: 'Autostart', on: 'ON', off: 'OFF', mb: 'MB',
+    starting: 'TorrServer starting...', mode: 'MKV + seek', noSubs: 'no subtitles', orig: 'original',
+    hints: [
+      '1. Enter the left URL in Lampa on your Hisense TV',
+      '2. Pick any 4K Dolby Vision movie',
+      '3. Embedded subtitles are stripped on the fly — smooth playback + seeking',
+      '♥ Like this app? Support the author via the QR code on the right'
+    ],
+    stTitle: 'Server Settings', stProxy: 'Proxy port (enter this in Lampa)', stTorr: 'Built-in TorrServer port',
+    stSubs: 'Strip embedded subtitles (VIDAA DV + seek fix)', stAuto: 'Start automatically on system boot',
+    cancel: 'Cancel', save: 'Save',
+    hpTitle: 'How VIDAA DV Server works', hpClose: 'Got it',
+    hpBody: '• <b>Built-in TorrServer</b> buffers torrents and streams over your local network.<br><br>• <b>Zero-Copy DV Proxy</b> strips embedded subtitles from MKV Tracks and Clusters on the fly without changing file size or CPU load — preserving Dolby Vision and seeking on Hisense VIDAA.<br><br>• <b>Autostart</b> can be toggled in Settings on Windows, Linux GUI, and Linux Console.'
+  }
+};
+
+let lang = localStorage.getItem('vidaa_lang') || ((navigator.language || '').startsWith('ru') ? 'ru' : 'en');
+let lastState = null;
+
+function applyStaticLang() {
+  const L = I18N[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
+  document.getElementById('subTitle').textContent = L.sub;
+  document.getElementById('lblAddr').textContent = L.addr;
+  document.getElementById('kSpeed').textContent = L.speed;
+  document.getElementById('kPeers').textContent = L.peers;
+  document.getElementById('kCount').textContent = L.torrents;
+  document.getElementById('lblTorrents').textContent = L.activeTorrents;
+  document.getElementById('dTitle').textContent = L.dTitle;
+  document.getElementById('dSub').innerHTML = L.dSub;
+  document.getElementById('dScan').textContent = L.dScan;
+  document.getElementById('dCardBtn').textContent = L.dBtn;
+  document.getElementById('dBotBtn').textContent = L.dBtn;
+  document.getElementById('dFooter').textContent = L.dFooter;
+  document.getElementById('settingsBtn').textContent = L.settings;
+  document.getElementById('helpBtn').textContent = L.help;
+  document.getElementById('stTitle').textContent = L.stTitle;
+  document.getElementById('stProxyLbl').textContent = L.stProxy;
+  document.getElementById('stTorrLbl').textContent = L.stTorr;
+  document.getElementById('stSubsLbl').textContent = L.stSubs;
+  document.getElementById('stAutoLbl').textContent = L.stAuto;
+  document.getElementById('cancelSettings').textContent = L.cancel;
+  document.getElementById('saveSettings').textContent = L.save;
+  document.getElementById('hpTitle').textContent = L.hpTitle;
+  document.getElementById('hpBody').innerHTML = L.hpBody;
+  document.getElementById('hpDonate').textContent = L.dBtn;
+  document.getElementById('closeHelp').textContent = L.hpClose;
+  if (lastState) renderState(lastState);
+}
+
+function renderState(s) {
+  const L = I18N[lang];
+  const b = document.getElementById('badge');
+  b.textContent = s.running ? L.online : L.stopped;
+  b.className = s.running ? 'badge' : 'badge off';
+  document.getElementById('toggleBtn').textContent = s.running ? L.stop : L.start;
+  document.getElementById('lampaUrl').textContent = `http://${s.lanIp}:${s.proxyPort}`;
+  document.getElementById('torrUrl').textContent = `${L.web}http://${s.lanIp}:${s.torrPort}`;
+  document.getElementById('sysChip').textContent = `${s.platform} · ${L.ram}: ${s.ramFreeMb} ${L.mb} · ${L.auto}: ${s.autostart ? L.on : L.off}`;
+  let sp = 0, pr = 0;
+  s.torrents.forEach(t => { sp += t.speedMb; pr += t.peers; });
+  document.getElementById('mSpeed').textContent = `${sp.toFixed(1)} ${L.mbs}`;
+  document.getElementById('mPeers').textContent = pr;
+  document.getElementById('mCount').textContent = s.torrents.length;
+  document.getElementById('modeInfo').textContent =
+    `${s.torrVersion ? 'TorrServer ' + s.torrVersion : L.starting} · ${L.mode} (${s.stripSubs ? L.noSubs : L.orig})`;
+
+  const box = document.getElementById('torrents');
+  if (!s.torrents.length) {
+    box.innerHTML = L.hints.map(h => `<div class="row">${h}</div>`).join('');
+  } else {
+    box.innerHTML = s.torrents.map(t =>
+      `<div class="row"><strong>${t.title.replace(/</g,'&lt;')}</strong><small>${t.sizeGb} ${L.gb} · ${t.stat} · ${L.peersLow}: ${t.peers} · ${t.speedMb} ${L.mbs}</small></div>`
+    ).join('');
+  }
+}
+
+async function poll() {
+  try {
+    const r = await fetch('/vidaa/api/status');
+    lastState = await r.json();
+    renderState(lastState);
+  } catch {}
+}
+
+document.getElementById('langBtn').onclick = () => {
+  lang = lang === 'ru' ? 'en' : 'ru';
+  localStorage.setItem('vidaa_lang', lang);
+  applyStaticLang();
+};
+document.getElementById('urlBox').onclick = () => {
+  if (!lastState) return;
+  const u = `http://${lastState.lanIp}:${lastState.proxyPort}`;
+  navigator.clipboard?.writeText(u);
+  document.getElementById('torrUrl').textContent = I18N[lang].copied + u;
+};
+document.getElementById('toggleBtn').onclick = async () => {
+  await fetch('/vidaa/api/toggle', { method: 'POST' }); poll();
+};
+document.getElementById('settingsBtn').onclick = () => {
+  if (!lastState) return;
+  document.getElementById('inProxy').value = lastState.proxyPort;
+  document.getElementById('inTorr').value = lastState.torrPort;
+  document.getElementById('inSubs').checked = lastState.stripSubs;
+  document.getElementById('inAuto').checked = lastState.autostart;
+  document.getElementById('settingsModal').classList.add('open');
+};
+document.getElementById('cancelSettings').onclick = () => document.getElementById('settingsModal').classList.remove('open');
+document.getElementById('saveSettings').onclick = async () => {
+  await fetch('/vidaa/api/config', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      proxyPort: +document.getElementById('inProxy').value,
+      torrPort: +document.getElementById('inTorr').value,
+      stripSubs: document.getElementById('inSubs').checked,
+      autostart: document.getElementById('inAuto').checked,
+    })
+  });
+  document.getElementById('settingsModal').classList.remove('open');
+  poll();
+};
+document.getElementById('helpBtn').onclick = () => document.getElementById('helpModal').classList.add('open');
+document.getElementById('closeHelp').onclick = () => document.getElementById('helpModal').classList.remove('open');
+
+applyStaticLang();
+poll();
+setInterval(poll, 2500);
+</script>
+</body>
+</html>

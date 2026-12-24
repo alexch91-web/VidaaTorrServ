@@ -55,10 +55,10 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     private static final String DONATE_URL = "https://pay.cloudtips.ru/p/3871681d";
-    private boolean isEn;
+    private String lang = "ru";
 
-    private String t(String ru, String en) {
-        return isEn ? en : ru;
+    private String s(String key) {
+        return Strings.get(lang, key);
     }
     private Typeface fontLight;
     private Typeface fontRegular;
@@ -103,7 +103,7 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
         }
 
-        isEn = "en".equals(Prefs.getLang(this));
+        lang = Prefs.getLang(this);
         loadFonts();
 
         FrameLayout rootFrame = new FrameLayout(this);
@@ -158,22 +158,16 @@ public class MainActivity extends Activity {
         titleRow.addView(statusBadge, badgeLp);
         titleCol.addView(titleRow);
 
-        TextView subtitle = makeText(t(
-                "TorrServer + фикс Dolby Vision для Hisense VIDAA  ·  Бесплатный проект — поддержите автора",
-                "TorrServer + Dolby Vision fix for Hisense VIDAA  ·  Free project — please support the author"),
-                12, Color.parseColor("#94A3B8"), fontRegular);
+        TextView subtitle = makeText(s("sub"), 12, Color.parseColor("#94A3B8"), fontRegular);
         subtitle.setPadding(0, dp(3), 0, 0);
         titleCol.addView(subtitle);
 
         topBar.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        Button langBtn = makeGlassButton(isEn ? "RU" : "EN");
+        Button langBtn = makeGlassButton("🌐 " + lang.toUpperCase(Locale.US));
         langBtn.setTextSize(12);
         langBtn.setPadding(dp(14), dp(6), dp(14), dp(6));
-        langBtn.setOnClickListener(v -> {
-            Prefs.setLang(this, isEn ? "ru" : "en");
-            recreate();
-        });
+        langBtn.setOnClickListener(v -> showLangDialog());
         LinearLayout.LayoutParams langLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         langLp.rightMargin = dp(10);
@@ -200,7 +194,7 @@ public class MainActivity extends Activity {
         leftLp.rightMargin = dp(10);
         cardsRow.addView(leftCard, leftLp);
 
-        TextView addrLabel = makeText(t("АДРЕС ДЛЯ LAMPA НА ТЕЛЕВИЗОРЕ", "LAMPA SERVER ADDRESS ON TV"), 11, Color.parseColor("#94A3B8"), fontSemiBold);
+        TextView addrLabel = makeText(s("addr"), 11, Color.parseColor("#94A3B8"), fontSemiBold);
         addrLabel.setLetterSpacing(0.12f);
         leftCard.addView(addrLabel);
 
@@ -225,15 +219,15 @@ public class MainActivity extends Activity {
 
         LinearLayout metricsRow = new LinearLayout(this);
         metricsRow.setOrientation(LinearLayout.HORIZONTAL);
-        speedValView = addMetricTile(metricsRow, t("СКОРОСТЬ", "SPEED"), t("0.0 МБ/с", "0.0 MB/s"), false);
-        peersValView = addMetricTile(metricsRow, t("ПИРЫ", "PEERS"), "0", false);
-        countValView = addMetricTile(metricsRow, t("ТОРРЕНТЫ", "TORRENTS"), "0", true);
+        speedValView = addMetricTile(metricsRow, s("speed"), String.format(Locale.US, s("mbs"), 0.0), false);
+        peersValView = addMetricTile(metricsRow, s("peers"), "0", false);
+        countValView = addMetricTile(metricsRow, s("torrents"), "0", true);
         leftCard.addView(metricsRow);
 
         View spacer = new View(this);
         leftCard.addView(spacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        modeInfoView = makeText(t("Подключение к TorrServer...", "Connecting to TorrServer..."), 12, Color.parseColor("#94A3B8"), fontRegular);
+        modeInfoView = makeText(s("connecting"), 12, Color.parseColor("#94A3B8"), fontRegular);
         leftCard.addView(modeInfoView);
 
         // Middle card: Active torrents / ready state
@@ -243,7 +237,7 @@ public class MainActivity extends Activity {
         rightLp.rightMargin = dp(6);
         cardsRow.addView(rightCard, rightLp);
 
-        TextView listTitle = makeText(t("АКТИВНЫЕ РАЗДАЧИ TORRSERVER", "ACTIVE TORRENTS"), 11, Color.parseColor("#94A3B8"), fontSemiBold);
+        TextView listTitle = makeText(s("active"), 11, Color.parseColor("#94A3B8"), fontSemiBold);
         listTitle.setLetterSpacing(0.12f);
         listTitle.setPadding(0, 0, 0, dp(12));
         rightCard.addView(listTitle);
@@ -266,11 +260,11 @@ public class MainActivity extends Activity {
         donateCardLp.leftMargin = dp(10);
         cardsRow.addView(donateCard, donateCardLp);
 
-        TextView donateTitle = makeText(t("♥ ПОДДЕРЖАТЬ", "♥ SUPPORT"), 12, Color.parseColor("#FBBF24"), fontSemiBold);
+        TextView donateTitle = makeText(s("d_title"), 12, Color.parseColor("#FBBF24"), fontSemiBold);
         donateTitle.setLetterSpacing(0.12f);
         donateCard.addView(donateTitle);
 
-        TextView donateSub = makeText(t("Поддержать разработку\nи новые обновления", "Support development\nand future updates"), 11, Color.parseColor("#E2E8F0"), fontRegular);
+        TextView donateSub = makeText(s("d_sub"), 11, Color.parseColor("#E2E8F0"), fontRegular);
         donateSub.setGravity(Gravity.CENTER);
         donateSub.setPadding(0, dp(4), 0, dp(10));
         donateCard.addView(donateSub);
@@ -283,7 +277,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams mainQrLp = new LinearLayout.LayoutParams(dp(146), dp(146));
         donateCard.addView(mainQr, mainQrLp);
 
-        TextView qrScanHint = makeText(t("Наведите камеру телефона", "Scan with phone camera"), 11, Color.parseColor("#94A3B8"), fontRegular);
+        TextView qrScanHint = makeText(s("d_scan"), 11, Color.parseColor("#94A3B8"), fontRegular);
         qrScanHint.setPadding(0, dp(8), 0, dp(2));
         donateCard.addView(qrScanHint);
 
@@ -294,7 +288,7 @@ public class MainActivity extends Activity {
         View donateSpacer = new View(this);
         donateCard.addView(donateSpacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        Button cardDonateBtn = makeAccentButton(t("♥ Поддержать", "♥ Support"));
+        Button cardDonateBtn = makeAccentButton(s("d_btn"));
         cardDonateBtn.setOnClickListener(v -> showDonateDialog());
         LinearLayout.LayoutParams cdbLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -306,26 +300,25 @@ public class MainActivity extends Activity {
         bottomBar.setOrientation(LinearLayout.HORIZONTAL);
         bottomBar.setGravity(Gravity.CENTER_VERTICAL);
 
-        toggleBtn = makeGlassButton(t("Остановить", "Stop"));
+        toggleBtn = makeGlassButton(s("stop"));
         toggleBtn.setOnClickListener(v -> {
             if (ServerService.isRunning()) stopSvc(); else startSvc();
         });
         addBottomButton(bottomBar, toggleBtn);
 
-        Button settingsBtn = makeGlassButton(t("Настройки", "Settings"));
+        Button settingsBtn = makeGlassButton(s("settings"));
         settingsBtn.setOnClickListener(v -> showSettingsDialog());
         addBottomButton(bottomBar, settingsBtn);
 
-        Button helpBtn = makeGlassButton(t("Как это работает", "How it works"));
+        Button helpBtn = makeGlassButton(s("help"));
         helpBtn.setOnClickListener(v -> showHelpDialog());
         addBottomButton(bottomBar, helpBtn);
 
-        Button donateBtn = makeAccentButton(t("♥ Поддержать", "♥ Support"));
+        Button donateBtn = makeAccentButton(s("d_btn"));
         donateBtn.setOnClickListener(v -> showDonateDialog());
         addBottomButton(bottomBar, donateBtn);
 
-        TextView bgHint = makeText(t("♥ Поддержать проект: pay.cloudtips.ru/p/3871681d", "♥ Support project: pay.cloudtips.ru/p/3871681d"),
-                12, Color.parseColor("#FDE68A"), fontRegular);
+        TextView bgHint = makeText(s("d_footer"), 12, Color.parseColor("#FDE68A"), fontRegular);
         bgHint.setGravity(Gravity.END);
         bottomBar.addView(bgHint, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -388,15 +381,15 @@ public class MainActivity extends Activity {
         int pp = Prefs.getProxyPort(this);
         int tp = Prefs.getTorrPort(this);
 
-        statusBadge.setText(on ? t("● ОНЛАЙН", "● ONLINE") : t("○ ОСТАНОВЛЕН", "○ STOPPED"));
+        statusBadge.setText(on ? s("online") : s("stopped"));
         statusBadge.setTextColor(on ? Color.parseColor("#4ADE80") : Color.parseColor("#F87171"));
         statusBadge.setBackground(makePillBg(
                 on ? "#2422C55E" : "#24EF4444",
                 on ? "#664ADE80" : "#66F87171",
                 20));
         urlView.setText("http://" + ip + ":" + pp);
-        webUrlView.setText(t("Веб-панель TorrServer: http://", "TorrServer Web UI: http://") + ip + ":" + tp);
-        toggleBtn.setText(on ? t("Остановить", "Stop") : t("Запустить", "Start"));
+        webUrlView.setText(s("web") + ip + ":" + tp);
+        toggleBtn.setText(on ? s("stop") : s("start"));
     }
 
     private void fetchTorrStats() {
@@ -406,7 +399,7 @@ public class MainActivity extends Activity {
         bg.execute(() -> {
             String version = httpGet("http://127.0.0.1:" + tp + "/echo");
             String listJson = httpPost("http://127.0.0.1:" + tp + "/torrents", "{\"action\":\"list\"}");
-            String sysChip = getNetSummary() + t("  ·  ОЗУ свободно: ", "  ·  Free RAM: ") + getRamFreeMb() + t(" МБ", " MB");
+            String sysChip = getNetSummary() + s("ram") + getRamFreeMb() + s("mb");
 
             int total = 0;
             int totalPeers = 0;
@@ -437,9 +430,9 @@ public class MainActivity extends Activity {
             }
 
             String modeLabel = "mp4".equals(fmt) ? "MP4 (FFmpeg)"
-                    : ("mkv_ffmpeg".equals(fmt) ? "MKV (FFmpeg)" : t("MKV + перемотка", "MKV + seek"));
-            String subsLabel = strip ? t("без субтитров", "no subtitles") : t("оригинал", "original");
-            final String fMode = (version != null ? "TorrServer " + version.trim() : t("TorrServer запускается...", "TorrServer starting..."))
+                    : ("mkv_ffmpeg".equals(fmt) ? "MKV (FFmpeg)" : s("mode_seek"));
+            String subsLabel = strip ? s("no_subs") : s("orig");
+            final String fMode = (version != null ? "TorrServer " + version.trim() : s("starting"))
                     + "  ·  " + modeLabel + " (" + subsLabel + ")";
             final int fTotal = total;
             final int fPeers = totalPeers;
@@ -447,17 +440,17 @@ public class MainActivity extends Activity {
 
             uiHandler.post(() -> {
                 sysChipView.setText(sysChip);
-                speedValView.setText(String.format(Locale.US, isEn ? "%.1f MB/s" : "%.1f МБ/с", fSpeed));
+                speedValView.setText(String.format(Locale.US, s("mbs"), fSpeed));
                 peersValView.setText(String.valueOf(fPeers));
                 countValView.setText(String.valueOf(fTotal));
                 modeInfoView.setText(fMode);
 
                 torrentsContainer.removeAllViews();
                 if (rows.isEmpty()) {
-                    addHintRow(t("1. В Lampa на Hisense укажите адрес слева", "1. Enter the left URL in Lampa on Hisense TV"));
-                    addHintRow(t("2. Выберите фильм в 4K Dolby Vision", "2. Pick any 4K Dolby Vision movie"));
-                    addHintRow(t("3. Сервер на лету уберёт титры — видео пойдёт без зависаний и с перемоткой", "3. Embedded subtitles are stripped on the fly — smooth playback + seeking"));
-                    addHintRow(t("♥ Нравится приложение? Поддержать автора можно по QR-коду справа", "♥ Like this app? Support the author via the QR code on the right"));
+                    addHintRow(s("h1"));
+                    addHintRow(s("h2"));
+                    addHintRow(s("h3"));
+                    addHintRow(s("h4"));
                 } else {
                     for (String[] r : rows) {
                         LinearLayout item = new LinearLayout(this);
@@ -494,21 +487,22 @@ public class MainActivity extends Activity {
         torrentsContainer.addView(tv, lp);
     }
 
-    private void showHelpDialog() {
-        String msg = t(
-                "Что внутри приложения:\n\n"
-                        + "• Встроенный TorrServer (MatriX) — качает торрент в буфер и отдаёт поток по локальной сети.\n\n"
-                        + "• DV-прокси — на лету вырезает встроенные субтитры из заголовка MKV и видеокластеров, не меняя размер файла и не нагружая процессор. На Hisense VIDAA сохраняется Dolby Vision и работает перемотка.\n\n"
-                        + "• Фоновая служба — продолжает работать после сворачивания и запускается сама при включении приставки.",
-                "What's inside:\n\n"
-                        + "• Built-in TorrServer (MatriX) — buffers torrents and streams over LAN.\n\n"
-                        + "• Zero-Copy DV Proxy — strips embedded subtitles from MKV Tracks and Clusters on the fly without changing file size or CPU load. Preserves Dolby Vision and HTTP Range seeking on Hisense VIDAA.\n\n"
-                        + "• Background service — keeps running in the background and auto-starts on boot.");
+    private void showLangDialog() {
         new AlertDialog.Builder(this)
-                .setTitle(t("Как работает VidaaTorrServ", "How VidaaTorrServ works"))
-                .setMessage(msg)
-                .setPositiveButton(t("Понятно", "Got it"), null)
-                .setNeutralButton(t("♥ Поддержать", "♥ Support"), (d, w) -> showDonateDialog())
+                .setTitle(s("lang_title"))
+                .setItems(Strings.NAMES, (d, which) -> {
+                    Prefs.setLang(this, Strings.CODES[which]);
+                    recreate();
+                })
+                .show();
+    }
+
+    private void showHelpDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle(s("help_title"))
+                .setMessage(s("help_body"))
+                .setPositiveButton(s("ok"), null)
+                .setNeutralButton(s("d_btn"), (d, w) -> showDonateDialog())
                 .show();
     }
 
@@ -518,10 +512,7 @@ public class MainActivity extends Activity {
         box.setGravity(Gravity.CENTER_HORIZONTAL);
         box.setPadding(dp(24), dp(18), dp(24), dp(10));
 
-        TextView desc = makeText(t(
-                "Если приложение оказалось полезным, можно поддержать автора.\nОтсканируйте QR-код камерой телефона:",
-                "If this app helped you, please support the author.\nScan the QR code with your phone camera:"),
-                13, Color.parseColor("#CBD5E1"), fontRegular);
+        TextView desc = makeText(s("d_dlg_desc"), 13, Color.parseColor("#CBD5E1"), fontRegular);
         desc.setGravity(Gravity.CENTER);
         box.addView(desc);
 
@@ -540,16 +531,16 @@ public class MainActivity extends Activity {
         box.addView(link);
 
         new AlertDialog.Builder(this)
-                .setTitle(t("♥ Поддержать автора", "♥ Support the author"))
+                .setTitle(s("d_dlg_title"))
                 .setView(box)
-                .setPositiveButton(t("Открыть ссылку", "Open link"), (d, w) -> {
+                .setPositiveButton(s("open_link"), (d, w) -> {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(DONATE_URL)));
                     } catch (Exception e) {
                         Toast.makeText(this, DONATE_URL, Toast.LENGTH_LONG).show();
                     }
                 })
-                .setNegativeButton(t("Закрыть", "Close"), null)
+                .setNegativeButton(s("close"), null)
                 .show();
     }
 
@@ -561,23 +552,23 @@ public class MainActivity extends Activity {
         EditText proxyInput = new EditText(this);
         proxyInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         proxyInput.setText(String.valueOf(Prefs.getProxyPort(this)));
-        box.addView(makeDialogLabel("Порт прокси (этот порт указывать в Lampa)"));
+        box.addView(makeDialogLabel(s("st_proxy")));
         box.addView(proxyInput);
 
         EditText torrInput = new EditText(this);
         torrInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         torrInput.setText(String.valueOf(Prefs.getTorrPort(this)));
-        box.addView(makeDialogLabel("Порт встроенного TorrServer"));
+        box.addView(makeDialogLabel(s("st_torr")));
         box.addView(torrInput);
 
         RadioGroup rg = new RadioGroup(this);
         rg.setOrientation(LinearLayout.VERTICAL);
         RadioButton rbMkv = new RadioButton(this);
-        rbMkv.setText("MKV + перемотка (быстрый, рекомендуется)");
+        rbMkv.setText(s("mode_seek"));
         RadioButton rbMkvFf = new RadioButton(this);
-        rbMkvFf.setText("MKV (FFmpeg ремукс, запасной)");
+        rbMkvFf.setText("MKV (FFmpeg)");
         RadioButton rbMp4 = new RadioButton(this);
-        rbMp4.setText("MP4 (FFmpeg ремукс)");
+        rbMp4.setText("MP4 (FFmpeg)");
         rg.addView(rbMkv);
         rg.addView(rbMkvFf);
         rg.addView(rbMp4);
@@ -585,31 +576,31 @@ public class MainActivity extends Activity {
         if ("mp4".equals(curFmt)) rbMp4.setChecked(true);
         else if ("mkv_ffmpeg".equals(curFmt)) rbMkvFf.setChecked(true);
         else rbMkv.setChecked(true);
-        box.addView(makeDialogLabel("Режим обработки видео"));
+        box.addView(makeDialogLabel(s("st_mode")));
         box.addView(rg);
 
         CheckBox cbSubs = new CheckBox(this);
-        cbSubs.setText("Убирать встроенные субтитры (фикс VIDAA)");
+        cbSubs.setText(s("st_subs"));
         cbSubs.setChecked(Prefs.isStripSubs(this));
         box.addView(cbSubs);
 
         CheckBox cbBoot = new CheckBox(this);
-        cbBoot.setText("Автозапуск при включении приставки");
+        cbBoot.setText(s("st_boot"));
         cbBoot.setChecked(Prefs.isAutoStart(this));
         box.addView(cbBoot);
 
         new AlertDialog.Builder(this)
-                .setTitle("Настройки сервера")
+                .setTitle(s("st_title"))
                 .setView(box)
-                .setPositiveButton("Сохранить", (d, w) -> {
+                .setPositiveButton(s("save"), (d, w) -> {
                     int pp = parsePort(proxyInput.getText().toString(), 8091);
                     int tp = parsePort(torrInput.getText().toString(), 8090);
                     String fmt = rbMp4.isChecked() ? "mp4" : (rbMkvFf.isChecked() ? "mkv_ffmpeg" : "mkv");
                     Prefs.save(this, pp, tp, fmt, cbSubs.isChecked(), cbBoot.isChecked());
                     startSvc();
-                    Toast.makeText(this, "Сохранено, сервер перезапущен", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, s("saved"), Toast.LENGTH_SHORT).show();
                 })
-                .setNegativeButton("Отмена", null)
+                .setNegativeButton(s("cancel"), null)
                 .show();
     }
 

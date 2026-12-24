@@ -28,11 +28,11 @@ fi
 INSTALL_DIR="$HOME/.local/share/vidaa-dv-server"
 BIN_LINK="$HOME/.local/bin/vidaa-dv-server"
 
-echo "=== VIDAA DV Server: Linux Installer ($MODE) ==="
+echo "=== VidaaTorrServ: Linux Installer ($MODE) ==="
 
 # 1. Auto-install Node.js depending on Linux distro
 if ! command -v node >/dev/null 2>&1; then
-  echo "Node.js not found вЂ” installing automatically..."
+  echo "Node.js not found РІР‚вЂќ installing automatically..."
   SUDO=""
   [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1 && SUDO="sudo"
   if command -v apt-get >/dev/null 2>&1; then
@@ -54,7 +54,7 @@ NODE_BIN="$(command -v node)"
 
 # 2. Copy local files or download from GitHub
 mkdir -p "$INSTALL_DIR" "$HOME/.local/bin"
-for f in vidaa-dv-server.js ui.html qr_donate.png; do
+for f in vidaa-dv-server.js ui.html qr_donate.png logo.png; do
   if [ -n "$SRC_DIR" ] && [ -f "$SRC_DIR/$f" ]; then
     cp -f "$SRC_DIR/$f" "$INSTALL_DIR/$f"
   else
@@ -79,17 +79,17 @@ if [ "$MODE" = "gui" ]; then
   cat > "$DESKTOP_FILE" <<EOF
 [Desktop Entry]
 Type=Application
-Name=VIDAA DV Server
+Name=VidaaTorrServ
 Comment=TorrServer + Dolby Vision Proxy for Hisense VIDAA
 Exec=$NODE_BIN $INSTALL_DIR/vidaa-dv-server.js --gui
-Icon=$INSTALL_DIR/qr_donate.png
+Icon=$INSTALL_DIR/logo.png
 Terminal=false
 Categories=AudioVideo;Network;
 EOF
   chmod +x "$DESKTOP_FILE"
   if [ -d "$HOME/Desktop" ]; then
-    cp -f "$DESKTOP_FILE" "$HOME/Desktop/VIDAA-DV-Server.desktop"
-    chmod +x "$HOME/Desktop/VIDAA-DV-Server.desktop"
+    cp -f "$DESKTOP_FILE" "$HOME/Desktop/VidaaTorrServ.desktop"
+    chmod +x "$HOME/Desktop/VidaaTorrServ.desktop"
   fi
   echo "Desktop shortcut created (.desktop)"
 fi
@@ -111,7 +111,7 @@ if [ "$AUTOSTART" = "on" ]; then
 fi
 
 echo ""
-echo "Done! в™Ґ Support / РџРѕРґРґРµСЂР¶Р°С‚СЊ: https://pay.cloudtips.ru/p/3871681d"
+echo "Done! РІв„ўТђ Support / Р СџР С•Р Т‘Р Т‘Р ВµРЎР‚Р В¶Р В°РЎвЂљРЎРЉ: https://pay.cloudtips.ru/p/3871681d"
 if [ "$MODE" = "gui" ]; then
   nohup "$NODE_BIN" "$INSTALL_DIR/vidaa-dv-server.js" --gui >/dev/null 2>&1 &
 else

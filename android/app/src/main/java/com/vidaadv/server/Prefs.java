@@ -13,13 +13,14 @@ public final class Prefs {
 
     public static String getLang(Context ctx) {
         String saved = get(ctx).getString("lang", null);
-        if (saved != null) return saved;
+        if (saved != null && Strings.isSupported(saved)) return saved;
         String sys = Locale.getDefault().getLanguage();
-        return ("ru".equals(sys) || "uk".equals(sys) || "be".equals(sys)) ? "ru" : "en";
+        if ("uk".equals(sys) || "be".equals(sys)) return "ru";
+        return Strings.isSupported(sys) ? sys : "en";
     }
 
     public static void setLang(Context ctx, String lang) {
-        get(ctx).edit().putString("lang", "en".equals(lang) ? "en" : "ru").apply();
+        get(ctx).edit().putString("lang", Strings.isSupported(lang) ? lang : "en").apply();
     }
 
     public static int getProxyPort(Context ctx) {

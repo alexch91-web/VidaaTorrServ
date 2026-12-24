@@ -9,7 +9,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const { Transform } = require('stream');
 
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const DONATE_URL = 'https://pay.cloudtips.ru/p/3871681d';
 const APP_DIR = __dirname;
 const DATA_DIR = process.platform === 'win32'
@@ -720,6 +720,12 @@ function createServer() {
       return res.end(png);
     }
 
+    if (req.url === '/vidaa/logo.png') {
+      const png = fs.readFileSync(path.join(APP_DIR, 'logo.png'));
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'max-age=86400' });
+      return res.end(png);
+    }
+
     if (req.url === '/vidaa/api/status') {
       const [ver, listRaw] = await Promise.all([
         localTorrRequest('GET', '/echo'),
@@ -819,7 +825,7 @@ function startCliMonitor() {
     const ip = getLocalIp();
     console.clear();
     console.log('╔══════════════════════════════════════════════════════════════╗');
-    console.log(`║  VIDAA DV Server v${APP_VERSION}  ·  ${ver ? (isRu ? '● ОНЛАЙН (' : '● ONLINE (') + ver.trim() + ')' : (isRu ? '○ ЗАПУСК...' : '○ STARTING...')}`);
+    console.log(`║  VidaaTorrServ v${APP_VERSION}  ·  ${ver ? (isRu ? '● ОНЛАЙН (' : '● ONLINE (') + ver.trim() + ')' : (isRu ? '○ ЗАПУСК...' : '○ STARTING...')}`);
     console.log('╠══════════════════════════════════════════════════════════════╣');
     console.log(`║  ${isRu ? 'Адрес для Lampa на ТВ' : 'Lampa URL for TV     '}:  http://${ip}:${cfg.proxyPort}`);
     console.log(`║  ${isRu ? 'Веб-интерфейс сервера' : 'Server Web Dashboard '}:  http://${ip}:${cfg.proxyPort}/vidaa`);

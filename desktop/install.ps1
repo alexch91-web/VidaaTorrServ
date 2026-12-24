@@ -4,7 +4,7 @@
 )
 $ErrorActionPreference = 'Stop'
 
-$RepoRaw = 'https://raw.githubusercontent.com/alexch91-web/vidaa-dv-server/main/desktop'
+$RepoRaw = 'https://raw.githubusercontent.com/alexch91-web/VidaaTorrServ/main/desktop'
 $InstallDir = Join-Path $env:LOCALAPPDATA 'VIDAA-DV-Server'
 $SrcDir = if ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { '' }
 Write-Host "=== VidaaTorrServ: Windows Installer ===" -ForegroundColor Cyan

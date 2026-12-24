@@ -9,7 +9,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const { Transform } = require('stream');
 
-const APP_VERSION = '1.5.1';
+const APP_VERSION = '1.6.0';
 const DONATE_URL = 'https://pay.cloudtips.ru/p/3871681d';
 const APP_DIR = __dirname;
 const DATA_DIR = process.platform === 'win32'
@@ -817,24 +817,38 @@ function openGuiWindow(url) {
   }
 }
 
+const CLI_I18N = {
+  ru: ['● ОНЛАЙН', '○ ЗАПУСК...', 'Адрес для Lampa на ТВ', 'Веб-интерфейс сервера', 'Веб-панель TorrServer', 'Автозапуск системы   ', 'ВКЛ', 'ВЫКЛ', 'Поддержать проект  ', 'Нажмите Ctrl+C для остановки.'],
+  en: ['● ONLINE', '○ STARTING...', 'Lampa URL for TV     ', 'Server Web Dashboard ', 'TorrServer Web UI    ', 'System Autostart     ', 'ON', 'OFF', 'Support project    ', 'Press Ctrl+C to stop.'],
+  zh: ['● 在线', '○ 启动中...', '电视 Lampa 地址', '网页管理界面', 'TorrServer 面板', '开机自启', '开', '关', '支持项目', '按 Ctrl+C 停止。'],
+  es: ['● EN LÍNEA', '○ INICIANDO...', 'URL Lampa para TV    ', 'Panel web servidor   ', 'Panel TorrServer     ', 'Autoinicio           ', 'SÍ', 'NO', 'Apoyar proyecto    ', 'Pulsa Ctrl+C para detener.'],
+  hi: ['● ऑनलाइन', '○ शुरू हो रहा है...', 'टीवी के लिए Lampa URL', 'सर्वर वेब डैशबोर्ड', 'TorrServer वेब UI', 'ऑटो-स्टार्ट', 'चालू', 'बंद', 'प्रोजेक्ट का समर्थन', 'रोकने के लिए Ctrl+C दबाएँ।'],
+  ar: ['● متصل', '○ جارٍ التشغيل...', 'عنوان Lampa للتلفاز', 'واجهة الخادم', 'لوحة TorrServer', 'التشغيل التلقائي', 'نعم', 'لا', 'ادعم المشروع', 'اضغط Ctrl+C للإيقاف.'],
+  pt: ['● ONLINE', '○ INICIANDO...', 'URL Lampa para TV    ', 'Painel web servidor  ', 'Painel TorrServer    ', 'Início automático    ', 'SIM', 'NÃO', 'Apoiar projeto     ', 'Pressione Ctrl+C para parar.'],
+  fr: ['● EN LIGNE', '○ DÉMARRAGE...', 'URL Lampa pour TV    ', 'Interface web serveur', 'Interface TorrServer ', 'Démarrage auto       ', 'OUI', 'NON', 'Soutenir le projet ', 'Appuyez sur Ctrl+C pour arrêter.'],
+  de: ['● ONLINE', '○ STARTET...', 'Lampa-URL für TV     ', 'Server Web-Dashboard ', 'TorrServer Web-UI    ', 'Autostart            ', 'AN', 'AUS', 'Projekt unterstützen', 'Drücke Strg+C zum Beenden.'],
+  ja: ['● オンライン', '○ 起動中...', 'TV用 Lampa URL', 'サーバー Web UI', 'TorrServer Web', '自動起動', 'ON', 'OFF', 'プロジェクトを支援', 'Ctrl+C で停止します。'],
+};
+
 function startCliMonitor() {
-  const envLang = String(process.env.LC_ALL || process.env.LANG || '').toLowerCase();
-  const isRu = envLang.startsWith('ru') || process.argv.includes('--ru');
+  const argLang = (process.argv.find((a) => a.startsWith('--lang=')) || '').slice(7).toLowerCase();
+  const envLang = String(process.env.LC_ALL || process.env.LANG || 'en').slice(0, 2).toLowerCase();
+  const L = CLI_I18N[argLang] || CLI_I18N[envLang] || CLI_I18N.en;
   const printStatus = async () => {
     const ver = await localTorrRequest('GET', '/echo');
     const ip = getLocalIp();
     console.clear();
     console.log('╔══════════════════════════════════════════════════════════════╗');
-    console.log(`║  VidaaTorrServ v${APP_VERSION}  ·  ${ver ? (isRu ? '● ОНЛАЙН (' : '● ONLINE (') + ver.trim() + ')' : (isRu ? '○ ЗАПУСК...' : '○ STARTING...')}`);
+    console.log(`║  VidaaTorrServ v${APP_VERSION}  ·  ${ver ? L[0] + ' (' + ver.trim() + ')' : L[1]}`);
     console.log('╠══════════════════════════════════════════════════════════════╣');
-    console.log(`║  ${isRu ? 'Адрес для Lampa на ТВ' : 'Lampa URL for TV     '}:  http://${ip}:${cfg.proxyPort}`);
-    console.log(`║  ${isRu ? 'Веб-интерфейс сервера' : 'Server Web Dashboard '}:  http://${ip}:${cfg.proxyPort}/vidaa`);
-    console.log(`║  ${isRu ? 'Веб-панель TorrServer' : 'TorrServer Web UI    '}:  http://${ip}:${cfg.torrPort}`);
-    console.log(`║  ${isRu ? 'Автозапуск системы   ' : 'System Autostart     '}:  ${isAutostartEnabled() ? (isRu ? 'ВКЛ' : 'ON') : (isRu ? 'ВЫКЛ' : 'OFF')}`);
+    console.log(`║  ${L[2]}:  http://${ip}:${cfg.proxyPort}`);
+    console.log(`║  ${L[3]}:  http://${ip}:${cfg.proxyPort}/vidaa`);
+    console.log(`║  ${L[4]}:  http://${ip}:${cfg.torrPort}`);
+    console.log(`║  ${L[5]}:  ${isAutostartEnabled() ? L[6] : L[7]}`);
     console.log('╠══════════════════════════════════════════════════════════════╣');
-    console.log(`║  ♥ ${isRu ? 'Поддержать проект  ' : 'Support project    '}:  ${DONATE_URL}`);
+    console.log(`║  ♥ ${L[8]}:  ${DONATE_URL}`);
     console.log('╚══════════════════════════════════════════════════════════════╝');
-    console.log(isRu ? 'Нажмите Ctrl+C для остановки.' : 'Press Ctrl+C to stop.');
+    console.log(L[9]);
   };
   printStatus();
   setInterval(printStatus, 5000);

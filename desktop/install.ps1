@@ -1,4 +1,4 @@
-﻿$NoAutostart = $args -contains '-NoAutostart'
+$NoAutostart = $args -contains '-NoAutostart'
 $NoLaunch = $args -contains '-NoLaunch'
 $ErrorActionPreference = 'Stop'
 

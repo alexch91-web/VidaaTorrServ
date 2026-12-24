@@ -138,7 +138,14 @@ public class MainActivity extends Activity {
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView brandTitle = makeText("VIDAA DV Server", 25, Color.WHITE, fontSemiBold);
+        ImageView logoImg = new ImageView(this);
+        logoImg.setImageResource(R.drawable.ic_logo);
+        logoImg.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        logoLp.rightMargin = dp(12);
+        titleRow.addView(logoImg, logoLp);
+
+        TextView brandTitle = makeText("VidaaTorrServ", 25, Color.WHITE, fontSemiBold);
         brandTitle.setLetterSpacing(0.04f);
         titleRow.addView(brandTitle);
 
@@ -498,7 +505,7 @@ public class MainActivity extends Activity {
                         + "• Zero-Copy DV Proxy — strips embedded subtitles from MKV Tracks and Clusters on the fly without changing file size or CPU load. Preserves Dolby Vision and HTTP Range seeking on Hisense VIDAA.\n\n"
                         + "• Background service — keeps running in the background and auto-starts on boot.");
         new AlertDialog.Builder(this)
-                .setTitle(t("Как работает VIDAA DV Server", "How VIDAA DV Server works"))
+                .setTitle(t("Как работает VidaaTorrServ", "How VidaaTorrServ works"))
                 .setMessage(msg)
                 .setPositiveButton(t("Понятно", "Got it"), null)
                 .setNeutralButton(t("♥ Поддержать", "♥ Support"), (d, w) -> showDonateDialog())

@@ -176,9 +176,9 @@
     <div class="card donate">
       <div class="donate-title" id="dTitle"></div>
       <div class="donate-sub" id="dSub"></div>
-      <div class="qr-wrap"><img src="/vidaa/qr.png" alt="QR Support"></div>
+      <div class="qr-wrap"><img id="dQrImg" src="/vidaa/qr.png" alt="QR Support"></div>
       <div style="font-size:11px;color:var(--muted)" id="dScan"></div>
-      <a class="donate-link" href="https://pay.cloudtips.ru/p/3871681d" target="_blank">pay.cloudtips.ru/p/3871681d</a>
+      <a class="donate-link" id="dLink" href="https://pay.cloudtips.ru/p/3871681d" target="_blank">pay.cloudtips.ru/p/3871681d</a>
       <div class="spacer"></div>
       <a class="btn btn-accent" id="dCardBtn" style="width:100%;margin-top:10px" href="https://pay.cloudtips.ru/p/3871681d" target="_blank"></a>
     </div>
@@ -394,12 +394,22 @@ function applyStaticLang() {
   document.getElementById('kPeers').textContent = L.peers;
   document.getElementById('kCount').textContent = L.torrents;
   document.getElementById('lblTorrents').textContent = L.activeTorrents;
+  const isRu = lang === 'ru';
+  const dUrl = isRu ? 'https://pay.cloudtips.ru/p/3871681d' : 'https://boosty.to/alexch911/donate';
+  const dShort = isRu ? 'pay.cloudtips.ru/p/3871681d' : 'boosty.to/alexch911/donate';
+  document.getElementById('dQrImg').src = isRu ? '/vidaa/qr.png' : '/vidaa/qr_intl.png';
+  document.getElementById('dLink').href = dUrl;
+  document.getElementById('dLink').textContent = dShort;
+  document.getElementById('dCardBtn').href = dUrl;
+  document.getElementById('dBotBtn').href = dUrl;
+  document.getElementById('dFooter').href = dUrl;
+  document.getElementById('hpDonate').href = dUrl;
   document.getElementById('dTitle').textContent = L.dTitle;
   document.getElementById('dSub').innerHTML = L.dSub;
   document.getElementById('dScan').textContent = L.dScan;
   document.getElementById('dCardBtn').textContent = L.dBtn;
   document.getElementById('dBotBtn').textContent = L.dBtn;
-  document.getElementById('dFooter').textContent = L.dFooter;
+  document.getElementById('dFooter').textContent = L.dFooter.replace('pay.cloudtips.ru/p/3871681d', dShort);
   document.getElementById('settingsBtn').textContent = L.settings;
   document.getElementById('helpBtn').textContent = L.help;
   document.getElementById('stTitle').textContent = L.stTitle;
